@@ -361,25 +361,19 @@
 }
 .capability-metrics {
   background:
-    radial-gradient(ellipse at 82% 15%, rgb(31 194 147 / 0.24), transparent 38%),
-    linear-gradient(112deg, rgb(7 61 66 / 0.92), rgb(7 91 85 / 0.82)),
+    linear-gradient(112deg, rgb(4 46 58 / 0.94), rgb(5 104 82 / 0.84)),
     url("/images/brand-assets/digital-world.jpg") center / cover,
-    linear-gradient(112deg, #073d42 0%, #075b55 48%, #073d55 100%);
-}
-.capability-metrics {
-  background: linear-gradient(116deg, #063e47 0%, #075b55 52%, #075060 100%);
+    linear-gradient(112deg, #063e47 0%, #075b55 52%, #075060 100%);
 }
 
 .capability-mesh {
   display: none;
 }
 
-/* Keep the metrics readable; the source artwork contains duplicate numbers. */
 .capability-metrics-art {
-  background-image: linear-gradient(110deg, #063e47 0%, #075b55 52%, #075060 100%) !important;
-}
-.capability-metrics-art {
-  background: linear-gradient(110deg, #063e47 0%, #075b55 52%, #075060 100%);
+  background:
+    linear-gradient(110deg, rgb(4 46 58 / 0.9), rgb(5 104 82 / 0.78)),
+    url("/images/brand-assets/digital-world.jpg") center / cover;
   border: 1px solid rgb(255 255 255 / 0.14);
   box-shadow: 0 24px 70px rgb(1 28 35 / 0.22);
 }
