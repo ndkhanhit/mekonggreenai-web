@@ -79,14 +79,19 @@ function MetricNumber({ value }: { value: string }) {
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (!entry.isIntersecting || started) return;
-        started = true;
-        if (prefersReducedMotion) {
-          setDisplayValue(target);
+        if (entry.isIntersecting) {
+          if (started) return;
+          started = true;
+          if (prefersReducedMotion) {
+            setDisplayValue(target);
+          } else {
+            animate();
+          }
         } else {
-          animate();
+          started = false;
+          window.cancelAnimationFrame(frameId);
+          setDisplayValue(0);
         }
-        observer.disconnect();
       },
       { threshold: 0.35 },
     );

@@ -373,10 +373,13 @@
 .capability-mesh {
   display: none;
 }
+
+/* Keep the metrics readable; the source artwork contains duplicate numbers. */
 .capability-metrics-art {
-  background:
-    linear-gradient(110deg, rgb(4 46 58 / 0.94), rgb(5 104 82 / 0.78)),
-    url("/images/brand-assets/capability-metrics.jpg") center / cover;
+  background-image: linear-gradient(110deg, #063e47 0%, #075b55 52%, #075060 100%) !important;
+}
+.capability-metrics-art {
+  background: linear-gradient(110deg, #063e47 0%, #075b55 52%, #075060 100%);
   border: 1px solid rgb(255 255 255 / 0.14);
   box-shadow: 0 24px 70px rgb(1 28 35 / 0.22);
 }
