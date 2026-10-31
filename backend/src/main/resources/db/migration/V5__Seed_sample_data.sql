@@ -1,24 +1,21 @@
 -- Dữ liệu mẫu để website hiển thị ngay sau khi khởi chạy.
 
 INSERT INTO services (title, description, icon) VALUES
-('Phát triển Web',
- 'Xây dựng website và ứng dụng web hiệu năng cao, dễ mở rộng với Next.js, Spring Boot và kiến trúc cloud-native.',
+('Thiết kế website chuyên nghiệp',
+ 'Thiết kế website hiện đại, dễ sử dụng và phù hợp với mục tiêu kinh doanh của doanh nghiệp.',
  'globe'),
-('Ứng dụng Di động',
- 'Thiết kế và phát triển ứng dụng iOS, Android mượt mà với Flutter và React Native, tối ưu trải nghiệm người dùng.',
- 'smartphone'),
-('AI & Dữ liệu',
- 'Ứng dụng Machine Learning, Computer Vision và phân tích dữ liệu lớn để tự động hóa và ra quyết định thông minh.',
+('Phần mềm quản lý nghiệp vụ theo yêu cầu',
+ 'Phát triển phần mềm hỗ trợ quản lý công việc và quy trình vận hành theo nhu cầu riêng của doanh nghiệp.',
+ 'settings'),
+('Tư vấn chuyển đổi số',
+ 'Tư vấn lộ trình chuyển đổi số phù hợp cho doanh nghiệp và hợp tác xã.',
+ 'trending-up'),
+('Nghiên cứu và ứng dụng AI',
+ 'Nghiên cứu, phát triển và ứng dụng trí tuệ nhân tạo vào các bài toán thực tế.',
  'brain'),
-('Cloud & DevOps',
- 'Triển khai hạ tầng trên AWS, GCP, Azure với CI/CD, Docker, Kubernetes giúp vận hành ổn định 24/7.',
- 'cloud'),
-('Thiết kế UI/UX',
- 'Nghiên cứu người dùng, thiết kế giao diện hiện đại và hệ thống design system nhất quán cho sản phẩm số.',
- 'palette'),
-('Bảo mật & Kiểm thử',
- 'Kiểm thử tự động, đánh giá bảo mật và tối ưu hiệu năng, đảm bảo sản phẩm đạt chuẩn trước khi ra mắt.',
- 'shield');
+('Giải pháp công nghệ số theo nhu cầu',
+ 'Đề xuất và triển khai giải pháp công nghệ số phù hợp với mục tiêu và nguồn lực của khách hàng.',
+ 'lightbulb');
 
 INSERT INTO projects (name, client, description, technologies, image_url, results, created_at) VALUES
 ('AgriSense IoT',

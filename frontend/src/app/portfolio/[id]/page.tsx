@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { cacheLife } from "next/cache";
 import {
   ArrowLeft,
   Building2,
@@ -13,12 +14,15 @@ import {
   Sparkles,
 } from "lucide-react";
 import type { IProject } from "@/types/project.types";
+import { ScrollReveal } from "@/components/layout/ScrollReveal";
 
 interface PageProps {
   params: Promise<{ id: string }>;
 }
 
 async function getProject(id: string): Promise<IProject | null> {
+  "use cache";
+  cacheLife("hours");
   try {
     const res = await fetch(`http://localhost:8095/api/v1/projects/${encodeURIComponent(id)}`, {
       next: { revalidate: 3600 },
@@ -91,7 +95,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         </div>
 
         {/* Hero header */}
-        <div className="mt-8">
+        <ScrollReveal className="mt-8">
           <div className="flex flex-wrap items-center gap-3 text-xs font-medium text-ink-500">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-200 bg-brand-50 px-3 py-1 font-semibold text-brand-700">
               <Sparkles className="size-3 text-brand-500" aria-hidden="true" />
@@ -111,10 +115,10 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-ink-950 sm:text-5xl lg:text-6xl">
             {project.name}
           </h1>
-        </div>
+        </ScrollReveal>
 
         {/* Big Banner Image */}
-        <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden rounded-3xl border border-white/40 bg-ink-900 shadow-2xl">
+        <ScrollReveal className="relative mt-8 aspect-[16/9] w-full overflow-hidden rounded-3xl border border-white/40 bg-ink-900 shadow-2xl" delay={0.08}>
           <Image
             src={imageUrl}
             alt={`Ảnh dự án ${project.name}`}
@@ -123,10 +127,10 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             sizes="(max-width: 1280px) 100vw, 1200px"
             className="object-cover"
           />
-        </div>
+        </ScrollReveal>
 
         {/* Content Section: 2 columns layout */}
-        <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-[1.8fr_1.2fr]">
+        <ScrollReveal className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-[1.8fr_1.2fr]" delay={0.12}>
           {/* Main Description */}
           <div className="space-y-8">
             <section className="rounded-3xl border border-white/60 bg-white/70 p-6 sm:p-8 shadow-glass backdrop-blur-xl">
@@ -221,7 +225,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               </Link>
             </div>
           </aside>
-        </div>
+        </ScrollReveal>
       </div>
     </div>
   );

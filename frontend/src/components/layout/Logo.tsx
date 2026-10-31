@@ -13,7 +13,7 @@ export function Logo({ className, inverted = false }: { className?: string; inve
         <Sprout className="size-5" aria-hidden="true" />
       </span>
       <span className={cn("text-lg font-bold tracking-tight", inverted ? "text-white" : "text-ink-900")}>
-        Mekong<span className="text-gradient">Green</span>
+        Mekong<span className={inverted ? "text-emerald-200" : "text-gradient"}>Green</span>
         <span className={cn("ml-1 text-xs font-semibold align-top", inverted ? "text-brand-300" : "text-brand-600")}>
           AI
         </span>

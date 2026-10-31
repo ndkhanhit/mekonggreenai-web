@@ -29,6 +29,8 @@ export function ProjectCard({ project, className, priority = false }: ProjectCar
         alt={`Ảnh dự án ${project.name} triển khai cho ${project.client}`}
         fill
         priority={priority}
+        quality={100}
+        unoptimized
         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
         className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
       />

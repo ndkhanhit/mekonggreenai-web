@@ -3,6 +3,7 @@ import { Be_Vietnam_Pro } from "next/font/google";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { BackgroundDecor } from "@/components/layout/BackgroundDecor";
+import { ContactDock } from "@/components/layout/ContactDock";
 import { ToastProvider } from "@/components/providers/ToastProvider";
 import "./globals.css";
 
@@ -16,12 +17,12 @@ const beVietnam = Be_Vietnam_Pro({
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3010"),
   title: {
-    default: "Mekong Green AI — Công ty Phát triển Phần mềm & Giải pháp AI",
+    default: "Mekong Green AI — Công nghệ xanh, kiến tạo tương lai",
     template: "%s | Mekong Green AI",
   },
   description:
-    "Mekong Green AI cung cấp dịch vụ phát triển Web, ứng dụng Di động, AI & Dữ liệu, Cloud & DevOps cho doanh nghiệp Việt Nam. Nhận tư vấn miễn phí ngay hôm nay.",
-  keywords: ["công ty phần mềm", "phát triển web", "ứng dụng di động", "AI", "chuyển đổi số", "Cần Thơ"],
+    "Công ty TNHH Công nghệ Mekong Green AI cung cấp giải pháp website, phần mềm quản lý, tư vấn chuyển đổi số và ứng dụng AI tại Long Xuyên, An Giang.",
+  keywords: ["Mekong Green AI", "thiết kế website", "phần mềm quản lý", "chuyển đổi số", "trí tuệ nhân tạo", "An Giang"],
   openGraph: {
     type: "website",
     locale: "vi_VN",
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#10b981",
+  themeColor: "#168a4b",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -45,6 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <BackgroundDecor />
         <Navbar />
+        <ContactDock />
         <main id="main-content" className="flex-1">
           {children}
         </main>

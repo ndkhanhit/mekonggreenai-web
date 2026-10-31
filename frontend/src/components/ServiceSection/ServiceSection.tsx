@@ -1,15 +1,16 @@
 "use client";
 
-import React, { useEffect, useState, useCallback } from "react";
-import { motion, type Variants } from "framer-motion";
-import { Sparkles, AlertCircle, RefreshCw } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 import type { IService } from "@/types/service.types";
 import { serviceApi } from "@/services/api/serviceApi";
-import { getErrorMessage } from "@/services/api/httpClient";
 import { ServiceCard } from "../ServiceCard/ServiceCard";
 
 const containerVariants: Variants = {
-  hidden: { opacity: 0 },
+  hidden: { opacity: 1 },
   visible: {
     opacity: 1,
     transition: {
@@ -19,7 +20,7 @@ const containerVariants: Variants = {
 };
 
 const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 20 },
+  hidden: { opacity: 1, y: 20 },
   visible: {
     opacity: 1,
     y: 0,
@@ -30,91 +31,148 @@ const itemVariants: Variants = {
   },
 };
 
+const FALLBACK_SERVICES: IService[] = [
+  {
+    id: 1,
+    title: "Thiết kế website chuyên nghiệp",
+    description: "Thiết kế website hiện đại, dễ sử dụng và phù hợp với mục tiêu kinh doanh của doanh nghiệp.",
+    icon: "globe",
+    created_at: "",
+  },
+  {
+    id: 2,
+    title: "Phần mềm quản lý nghiệp vụ theo yêu cầu",
+    description: "Phát triển phần mềm hỗ trợ quản lý công việc và quy trình vận hành theo nhu cầu riêng của doanh nghiệp.",
+    icon: "settings",
+    created_at: "",
+  },
+  {
+    id: 3,
+    title: "Tư vấn chuyển đổi số",
+    description: "Tư vấn lộ trình chuyển đổi số phù hợp cho doanh nghiệp và hợp tác xã.",
+    icon: "trending-up",
+    created_at: "",
+  },
+  {
+    id: 4,
+    title: "Nghiên cứu và ứng dụng AI",
+    description: "Nghiên cứu, phát triển và ứng dụng trí tuệ nhân tạo vào các bài toán thực tế.",
+    icon: "brain",
+    created_at: "",
+  },
+  {
+    id: 5,
+    title: "Giải pháp công nghệ số theo nhu cầu",
+    description: "Đề xuất và triển khai giải pháp công nghệ số phù hợp với mục tiêu và nguồn lực của khách hàng.",
+    icon: "lightbulb",
+    created_at: "",
+  },
+];
+
 function ServiceSkeleton() {
   return (
-    <div className="flex flex-col justify-between rounded-2xl border border-gray-100 bg-white/40 p-6 shadow-sm backdrop-blur-md">
-      <div>
-        <div className="skeleton mb-5 size-12 rounded-xl" />
-        <div className="skeleton mb-3 h-6 w-3/4 rounded-md" />
-        <div className="skeleton mb-2 h-4 w-full rounded" />
+    <div className="flex items-center gap-5 border-b border-ink-200/70 py-6">
+      <div className="skeleton h-4 w-10 shrink-0 rounded" />
+      <div className="skeleton size-11 shrink-0 rounded-full" />
+      <div className="flex-1">
+        <div className="skeleton mb-3 h-5 w-2/3 rounded" />
         <div className="skeleton h-4 w-5/6 rounded" />
       </div>
-      <div className="skeleton mt-6 h-4 w-1/3 rounded" />
     </div>
   );
 }
 
 export function ServiceSection() {
+  const shouldReduceMotion = useReducedMotion();
   const [services, setServices] = useState<IService[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
-  const [error, setError] = useState<string | null>(null);
-
-  const fetchServices = useCallback(async () => {
-    setIsLoading(true);
-    setError(null);
-    try {
-      const data = await serviceApi.getServices();
-      setServices(data);
-    } catch (err) {
-      setError(getErrorMessage(err, "Không thể tải danh sách dịch vụ."));
-    } finally {
-      setIsLoading(false);
-    }
-  }, []);
 
   useEffect(() => {
-    fetchServices();
-  }, [fetchServices]);
+    let active = true;
+    serviceApi.getServices()
+      .then((data) => {
+        if (active) setServices(data);
+      })
+      .catch(() => {
+        if (active) {
+          setServices(FALLBACK_SERVICES);
+        }
+      })
+      .finally(() => {
+        if (active) setIsLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   return (
-    <section id="services" className="container mx-auto px-4 py-16 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-2xl text-center">
-        <span className="eyebrow mb-3">
-          <Sparkles className="size-3.5 text-brand-500" aria-hidden="true" />
-          Dịch vụ công nghệ
-        </span>
-        <h2 className="section-title">
-          Giải pháp phần mềm toàn diện cho doanh nghiệp
-        </h2>
-        <p className="section-subtitle mx-auto">
-          Từ phát triển nền tảng web, di động hiện đại đến tích hợp AI và hạ tầng cloud, chúng tôi biến ý tưởng thành sản phẩm vượt trội.
-        </p>
-      </div>
+    <section id="services" className="service-stage px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
+      <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:gap-16">
+        <motion.div
+          className="service-intro self-start lg:sticky lg:top-32"
+          initial={shouldReduceMotion ? false : { opacity: 1, y: 22 }}
+          whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.6, ease: [0.2, 0.7, 0.25, 1] }}
+        >
+          <span className="eyebrow mb-4">01 / Dịch vụ công nghệ</span>
+          <h2 className="max-w-lg text-3xl font-extrabold leading-tight text-ink-950 sm:text-4xl">
+            Giải pháp số theo nhu cầu thực tế.
+          </h2>
+          <p className="mt-5 max-w-md text-sm leading-relaxed text-ink-600 sm:text-base">
+            Từ thiết kế website đến phần mềm quản lý, chuyển đổi số và AI. Bắt đầu từ bài toán cụ thể của doanh nghiệp, hợp tác xã.
+          </p>
+          <Link href="/contact" className="btn-primary mt-7">
+            Trao đổi nhu cầu
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+          <p className="mt-8 hidden text-xs font-semibold uppercase text-brand-700/70 lg:block">
+            Mekong Green AI · Long Xuyên, An Giang
+          </p>
+          <div className="service-image-stage group relative mt-9 aspect-[1.55] overflow-hidden rounded-xl border border-white shadow-lg shadow-brand-900/10">
+            <Image
+              src="/images/brand-assets/agriculture-dashboard.jpg"
+              alt="Ảnh minh họa cánh đồng lúa và ứng dụng dữ liệu nông nghiệp"
+              fill
+              quality={100}
+              unoptimized
+              sizes="(max-width: 1024px) 100vw, 35vw"
+              className="object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+            <span aria-hidden="true" className="service-image-scan" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#063f36]/90 via-[#063f36]/10 to-transparent" />
+            <div className="absolute inset-x-5 bottom-5 text-white sm:inset-x-6 sm:bottom-6">
+              <p className="text-[10px] font-bold uppercase text-lime-200 sm:text-xs">MEKONG · CÔNG NGHỆ XANH</p>
+              <p className="mt-2 max-w-xs text-base font-extrabold leading-snug sm:text-lg">Giải pháp số bắt đầu từ nhu cầu địa phương.</p>
+            </div>
+            <span className="absolute right-4 top-4 rounded-full border border-white/60 bg-ink-950/25 px-3 py-1 text-[10px] font-bold text-white backdrop-blur">MG / 01</span>
+          </div>
+        </motion.div>
 
-      <div className="mt-12">
+        <div className="min-w-0 border-y border-ink-200/80 lg:pr-14">
         {isLoading ? (
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {Array.from({ length: 6 }).map((_, i) => (
+          <div>
+            {Array.from({ length: 5 }).map((_, i) => (
               <ServiceSkeleton key={i} />
             ))}
           </div>
-        ) : error ? (
-          <div className="mx-auto max-w-md rounded-2xl border border-red-100 bg-red-50/70 p-6 text-center backdrop-blur-md">
-            <AlertCircle className="mx-auto size-10 text-red-500" aria-hidden="true" />
-            <p className="mt-3 text-sm font-medium text-red-800">{error}</p>
-            <button
-              type="button"
-              onClick={fetchServices}
-              className="mt-4 inline-flex items-center gap-2 rounded-full bg-red-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-red-700"
-            >
-              <RefreshCw className="size-3.5" aria-hidden="true" />
-              Thử lại
-            </button>
-          </div>
         ) : (
           <motion.div
-            className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-          >
-            {services.map((service) => (
-              <motion.div key={service.id} variants={itemVariants}>
-                <ServiceCard service={service} className="h-full" />
-              </motion.div>
-            ))}
+              className="divide-y divide-ink-200/70"
+              variants={containerVariants}
+              initial={shouldReduceMotion ? false : "hidden"}
+              whileInView={shouldReduceMotion ? undefined : "visible"}
+              viewport={{ once: true, amount: 0.15 }}
+            >
+              {services.map((service, index) => (
+                <motion.div key={service.id} variants={itemVariants}>
+                  <ServiceCard service={service} index={index} className="h-full" />
+                </motion.div>
+              ))}
           </motion.div>
         )}
+        </div>
       </div>
     </section>
   );

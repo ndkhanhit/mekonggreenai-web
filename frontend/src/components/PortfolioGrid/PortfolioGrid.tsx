@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Search, Sparkles } from "lucide-react";
+import Link from "next/link";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { Globe2, MessageCircle, Search, Sparkles } from "lucide-react";
 import type { IProject } from "@/types/project.types";
 import { ProjectCard } from "@/components/ProjectCard/ProjectCard";
 
@@ -19,6 +20,7 @@ const CATEGORIES = [
 ] as const;
 
 export function PortfolioGrid({ initialProjects }: PortfolioGridProps) {
+  const shouldReduceMotion = useReducedMotion();
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
 
@@ -92,7 +94,27 @@ export function PortfolioGrid({ initialProjects }: PortfolioGridProps) {
 
       {/* Projects Grid / Masonry */}
       <div className="mt-8">
-        {filteredProjects.length === 0 ? (
+        {initialProjects.length === 0 ? (
+          <div className="border-y border-brand-200 py-12 text-center sm:py-16">
+            <span className="mx-auto grid size-14 place-items-center rounded-full bg-brand-100 text-brand-700">
+              <Sparkles className="size-6" aria-hidden="true" />
+            </span>
+            <h2 className="mt-5 text-xl font-bold text-ink-900">Danh mục dự án đang được cập nhật</h2>
+            <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-ink-600">
+              Mekong Green AI cung cấp dịch vụ thiết kế website, phần mềm quản lý, tư vấn chuyển đổi số và nghiên cứu ứng dụng AI theo nhu cầu.
+            </p>
+            <div className="mt-6 flex flex-wrap justify-center gap-3">
+              <Link href="https://zalo.me/0858300789" target="_blank" rel="noreferrer" className="btn-primary">
+                <MessageCircle className="size-4" aria-hidden="true" />
+                Trao đổi qua Zalo
+              </Link>
+              <Link href="https://www.megatechaiag.com" target="_blank" rel="noreferrer" className="btn-ghost">
+                <Globe2 className="size-4" aria-hidden="true" />
+                Website công ty
+              </Link>
+            </div>
+          </div>
+        ) : filteredProjects.length === 0 ? (
           <div className="rounded-3xl border border-white/60 bg-white/50 p-12 text-center backdrop-blur-md">
             <Sparkles className="mx-auto size-8 text-brand-400" />
             <h3 className="mt-3 text-base font-bold text-ink-900">Không tìm thấy dự án phù hợp</h3>
@@ -110,8 +132,9 @@ export function PortfolioGrid({ initialProjects }: PortfolioGridProps) {
                 <motion.div
                   key={project.id}
                   layout
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
+                  initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.95 }}
+                  whileInView={shouldReduceMotion ? undefined : { opacity: 1, scale: 1 }}
+                  viewport={{ once: true, amount: 0.12 }}
                   exit={{ opacity: 0, scale: 0.95 }}
                   transition={{ duration: 0.3, delay: idx * 0.05 }}
                 >

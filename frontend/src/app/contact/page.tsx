@@ -1,36 +1,38 @@
 import type { Metadata } from "next";
 import {
-  Clock,
-  Mail,
+  Globe2,
   MapPin,
+  MessageCircle,
+  MonitorCog,
   Phone,
-  ShieldCheck,
+  Cpu,
   Sparkles,
-  Zap,
+  UsersRound,
 } from "lucide-react";
 import { ContactForm } from "@/components/ContactForm/ContactForm";
+import { ScrollReveal } from "@/components/layout/ScrollReveal";
 
 export const metadata: Metadata = {
   title: "Liên hệ & Báo giá giải pháp phần mềm",
   description:
-    "Gửi yêu cầu tư vấn phát triển phần mềm, ứng dụng di động hoặc giải pháp AI. Mekong Green AI cam kết phản hồi và tư vấn kỹ thuật trong vòng 24 giờ.",
+    "Liên hệ Mekong Green AI tại 183 Hà Huy Tập, Long Xuyên, An Giang qua Zalo 0858 300 789 để trao đổi về website, phần mềm quản lý, chuyển đổi số và AI.",
 };
 
 const TRUST_POINTS = [
   {
-    icon: Zap,
-    title: "Phản hồi nhanh trong 24h",
-    desc: "Đội ngũ kỹ sư sẽ nghiên cứu yêu cầu và sắp xếp buổi trao đổi kỹ thuật sơ bộ ngay trong ngày.",
+    icon: MonitorCog,
+    title: "Website và phần mềm quản lý",
+    desc: "Thiết kế website chuyên nghiệp và xây dựng phần mềm quản lý nghiệp vụ theo yêu cầu.",
   },
   {
-    icon: ShieldCheck,
-    title: "Cam kết bảo mật & NDA",
-    desc: "Chúng tôi sẵn sàng ký thỏa thuận bảo mật thông tin trước khi tiếp nhận tài liệu chi tiết của bạn.",
+    icon: UsersRound,
+    title: "Doanh nghiệp và hợp tác xã",
+    desc: "Tư vấn lộ trình chuyển đổi số phù hợp với mục tiêu và nhu cầu thực tế.",
   },
   {
-    icon: Sparkles,
-    title: "Tư vấn kiến trúc miễn phí",
-    desc: "Gợi ý stack công nghệ, mô hình triển khai và ước lượng ngân sách tối ưu mà không phát sinh chi phí.",
+    icon: Cpu,
+    title: "Nghiên cứu và ứng dụng AI",
+    desc: "Phát triển và ứng dụng trí tuệ nhân tạo vào các bài toán công nghệ thực tiễn.",
   },
 ];
 
@@ -39,7 +41,7 @@ export default function ContactPage() {
     <div className="relative pt-28 pb-20">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="mx-auto max-w-3xl text-center">
+        <ScrollReveal className="mx-auto max-w-3xl text-center">
           <span className="eyebrow mb-3">
             <Sparkles className="size-3.5 text-brand-500" aria-hidden="true" />
             Khởi đầu cùng chúng tôi
@@ -50,10 +52,10 @@ export default function ContactPage() {
           <p className="section-subtitle mx-auto">
             Hãy chia sẻ về dự án hoặc bài toán bạn đang tìm kiếm lời giải. Đội ngũ chuyên gia Mekong Green AI luôn sẵn sàng lắng nghe và đồng hành.
           </p>
-        </div>
+        </ScrollReveal>
 
         {/* Form and Contact Info Grid */}
-        <div className="mt-14 grid grid-cols-1 gap-12 lg:grid-cols-[1.1fr_1.3fr] lg:items-start">
+        <ScrollReveal delay={0.08} className="mt-14 grid grid-cols-1 gap-12 lg:grid-cols-[1.1fr_1.3fr] lg:items-start">
           {/* Left Column: Direct Info & Trust points */}
           <div className="space-y-6">
             <div className="rounded-3xl border border-white/60 bg-white/70 p-6 sm:p-8 shadow-glass backdrop-blur-xl">
@@ -68,20 +70,8 @@ export default function ContactPage() {
                     <MapPin className="size-4" aria-hidden="true" />
                   </div>
                   <div>
-                    <div className="font-semibold text-ink-900">Trụ sở chính</div>
-                    <div className="text-ink-600">Đường 30/4, Quận Ninh Kiều, TP. Cần Thơ, Việt Nam</div>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3 rounded-2xl border border-gray-100 bg-white/80 p-4 shadow-sm">
-                  <div className="grid size-9 shrink-0 place-items-center rounded-xl bg-brand-100 text-brand-700">
-                    <Mail className="size-4" aria-hidden="true" />
-                  </div>
-                  <div>
-                    <div className="font-semibold text-ink-900">Email tư vấn</div>
-                    <a href="mailto:hello@mekonggreen.ai" className="text-brand-600 hover:underline">
-                      hello@mekonggreen.ai
-                    </a>
+                    <div className="font-semibold text-ink-900">Địa chỉ</div>
+                    <div className="text-ink-600">183 Hà Huy Tập, Long Xuyên, An Giang</div>
                   </div>
                 </div>
 
@@ -90,20 +80,34 @@ export default function ContactPage() {
                     <Phone className="size-4" aria-hidden="true" />
                   </div>
                   <div>
-                    <div className="font-semibold text-ink-900">Đường dây nóng</div>
-                    <a href="tel:+842923888999" className="text-brand-600 hover:underline">
-                      0292 3888 999
+                    <div className="font-semibold text-ink-900">Điện thoại</div>
+                    <a href="tel:+84858300789" className="text-brand-700 hover:underline">
+                      0858 300 789
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3 rounded-2xl border border-brand-200 bg-brand-50/80 p-4 shadow-sm transition hover:bg-brand-100">
+                  <div className="grid size-9 shrink-0 place-items-center rounded-xl bg-white text-brand-700">
+                    <MessageCircle className="size-4" aria-hidden="true" />
+                  </div>
+                  <div>
+                    <div className="font-semibold text-ink-900">Zalo</div>
+                    <a href="https://zalo.me/0858300789" target="_blank" rel="noreferrer" className="text-brand-700 hover:underline">
+                      Nhắn tin đến 0858 300 789
                     </a>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3 rounded-2xl border border-gray-100 bg-white/80 p-4 shadow-sm">
                   <div className="grid size-9 shrink-0 place-items-center rounded-xl bg-brand-100 text-brand-700">
-                    <Clock className="size-4" aria-hidden="true" />
+                    <Globe2 className="size-4" aria-hidden="true" />
                   </div>
                   <div>
-                    <div className="font-semibold text-ink-900">Giờ làm việc</div>
-                    <div className="text-ink-600">Thứ Hai - Thứ Sáu: 08:00 - 17:30</div>
+                    <div className="font-semibold text-ink-900">Website</div>
+                    <a href="https://www.megatechaiag.com" target="_blank" rel="noreferrer" className="text-brand-700 hover:underline">
+                      www.megatechaiag.com
+                    </a>
                   </div>
                 </div>
               </div>
@@ -111,7 +115,7 @@ export default function ContactPage() {
 
             {/* Trust points */}
             <div className="rounded-3xl border border-white/60 bg-white/50 p-6 sm:p-8 shadow-glass backdrop-blur-xl">
-              <h3 className="text-base font-bold text-ink-950">Cam kết dịch vụ</h3>
+              <h3 className="text-base font-bold text-ink-950">Lĩnh vực đồng hành</h3>
               <div className="mt-4 space-y-4">
                 {TRUST_POINTS.map((pt) => {
                   const Icon = pt.icon;
@@ -133,7 +137,7 @@ export default function ContactPage() {
           <div>
             <ContactForm />
           </div>
-        </div>
+        </ScrollReveal>
       </div>
     </div>
   );

@@ -66,7 +66,7 @@ export function ContactForm() {
           <div>
             <p className="font-semibold">Đã gửi thông tin thành công!</p>
             <p className="mt-1 text-emerald-700">
-              Đội ngũ chuyên gia Mekong Green AI sẽ phân tích yêu cầu và liên hệ với bạn trong vòng 24 giờ.
+              Đội ngũ Mekong Green AI sẽ xem xét yêu cầu và liên hệ lại với bạn.
             </p>
           </div>
         </div>
