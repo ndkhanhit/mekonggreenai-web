@@ -1,0 +1,57 @@
+server:
+  port: ${SERVER_PORT:8095}
+  error:
+    include-message: always
+
+spring:
+  application:
+    name: company-website-api
+
+  # UC-1.1.1.5: Cấu hình kết nối Database
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5442}/${DB_NAME:company_db}
+    username: ${DB_USERNAME:company}
+    password: ${DB_PASSWORD:company_secret}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:10}
+      minimum-idle: 2
+      connection-timeout: 20000
+      pool-name: CompanyHikariPool
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate # Schema do Flyway quản lý, Hibernate chỉ kiểm tra
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+        format_sql: true
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6392}
+      timeout: 2s
+
+  cache:
+    type: ${CACHE_TYPE:redis}
+    redis:
+      time-to-live: ${CACHE_TTL:10m}
+      key-prefix: "company:"
+      cache-null-values: false
+
+app:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3010,http://127.0.0.1:3010}
+
+logging:
+  level:
+    com.company: INFO
+    org.flywaydb: INFO
