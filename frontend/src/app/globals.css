@@ -372,10 +372,9 @@
 
 .capability-metrics-art {
   background:
-    linear-gradient(110deg, rgb(4 46 58 / 0.9), rgb(5 104 82 / 0.78)),
-    url("/images/brand-assets/digital-world.jpg") center / cover;
-  border: 1px solid rgb(255 255 255 / 0.14);
-  box-shadow: 0 24px 70px rgb(1 28 35 / 0.22);
+    transparent;
+  border: 0;
+  box-shadow: none;
 }
 @media (min-width: 64rem) {
   .capability-metrics {
