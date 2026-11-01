@@ -11,11 +11,11 @@ interface PortfolioGridProps {
 }
 
 const CATEGORIES = [
-  { id: "all", label: "Tất cả" },
-  { id: "web", label: "Web Apps" },
-  { id: "mobile", label: "Mobile" },
-  { id: "ai", label: "AI & Data" },
-  { id: "iot", label: "IoT & Cloud" },
+  { id: "all", label: "Tất cả giải pháp" },
+  { id: "coop_agri", label: "HTX & Nông nghiệp – Thủy sản" },
+  { id: "enterprise", label: "Doanh nghiệp & Truy xuất" },
+  { id: "health_tourism", label: "Y tế & Du lịch thông minh" },
+  { id: "ai_iot", label: "AI & IoT" },
 ] as const;
 
 export function PortfolioGrid({ initialProjects }: PortfolioGridProps) {
@@ -24,19 +24,38 @@ export function PortfolioGrid({ initialProjects }: PortfolioGridProps) {
 
   const filteredProjects = useMemo(() => {
     return initialProjects.filter((project) => {
-      // Category filter
       const techLower = project.technologies.map((t) => t.toLowerCase()).join(" ");
-      const descLower = (project.description + " " + project.name).toLowerCase();
+      const textLower = `${project.name} ${project.client} ${project.description}`.toLowerCase();
 
       let matchCat = true;
-      if (selectedCategory === "web") {
-        matchCat = techLower.includes("next.js") || techLower.includes("react") || techLower.includes("spring");
-      } else if (selectedCategory === "mobile") {
-        matchCat = techLower.includes("flutter") || techLower.includes("react native") || techLower.includes("kotlin");
-      } else if (selectedCategory === "ai") {
-        matchCat = techLower.includes("python") || techLower.includes("pytorch") || descLower.includes("ai") || descLower.includes("vision");
-      } else if (selectedCategory === "iot") {
-        matchCat = techLower.includes("mqtt") || techLower.includes("timescale") || techLower.includes("iot") || techLower.includes("kafka");
+      if (selectedCategory === "coop_agri") {
+        matchCat =
+          textLower.includes("coop360") ||
+          textLower.includes("smartrice") ||
+          textLower.includes("aquaai") ||
+          textLower.includes("mushroom") ||
+          textLower.includes("insecttrap") ||
+          textLower.includes("hợp tác xã");
+      } else if (selectedCategory === "enterprise") {
+        matchCat =
+          textLower.includes("microbiz") ||
+          textLower.includes("tracehub") ||
+          textLower.includes("innovation hub") ||
+          textLower.includes("sale ai");
+      } else if (selectedCategory === "health_tourism") {
+        matchCat =
+          textLower.includes("chroniccare") ||
+          textLower.includes("smarttourism") ||
+          textLower.includes("y tế") ||
+          textLower.includes("du lịch");
+      } else if (selectedCategory === "ai_iot") {
+        matchCat =
+          techLower.includes("ai") ||
+          techLower.includes("iot") ||
+          techLower.includes("mqtt") ||
+          techLower.includes("vision") ||
+          techLower.includes("chatbot") ||
+          textLower.includes("ai");
       }
 
       // Search filter

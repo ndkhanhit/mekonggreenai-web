@@ -37,7 +37,10 @@ src/
 ├── app/
 │   ├── layout.tsx                # Root layout with fonts, Navbar, Footer & BackgroundDecor
 │   ├── page.tsx                  # Home landing page with Hero and Services
-│   ├── globals.css               # Global styles, Tailwind directives, dark theme tokens
+│   ├── not-found.tsx             # Custom 404 page
+│   ├── globals.css               # Global styles, Tailwind directives, theme tokens
+│   ├── about/
+│   │   └── page.tsx              # Company story, mission, values, milestones & leadership team
 │   ├── portfolio/
 │   │   ├── page.tsx              # Portfolio catalog with category filter tabs
 │   │   └── [id]/page.tsx         # Detailed project case study page

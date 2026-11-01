@@ -48,36 +48,50 @@ export function ServiceSection() {
   const [services, setServices] = useState<IService[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
+  const [reloadKey, setReloadKey] = useState<number>(0);
 
-  const fetchServices = useCallback(async () => {
+  const handleRetry = useCallback(() => {
     setIsLoading(true);
     setError(null);
-    try {
-      const data = await serviceApi.getServices();
-      setServices(data);
-    } catch (err) {
-      setError(getErrorMessage(err, "Không thể tải danh sách dịch vụ."));
-    } finally {
-      setIsLoading(false);
-    }
+    setReloadKey((k) => k + 1);
   }, []);
 
   useEffect(() => {
-    fetchServices();
-  }, [fetchServices]);
+    let cancelled = false;
+    serviceApi
+      .getServices()
+      .then((data) => {
+        if (!cancelled) {
+          setServices(data);
+        }
+      })
+      .catch((err: unknown) => {
+        if (!cancelled) {
+          setError(getErrorMessage(err, "Không thể tải danh sách dịch vụ."));
+        }
+      })
+      .finally(() => {
+        if (!cancelled) {
+          setIsLoading(false);
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [reloadKey]);
 
   return (
     <section id="services" className="container mx-auto px-4 py-16 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-2xl text-center">
         <span className="eyebrow mb-3">
           <Sparkles className="size-3.5 text-brand-500" aria-hidden="true" />
-          Dịch vụ công nghệ
+          Lĩnh vực hoạt động & Dịch vụ
         </span>
         <h2 className="section-title">
-          Giải pháp phần mềm toàn diện cho doanh nghiệp
+          Giải pháp phần mềm, dữ liệu & chuyển đổi số thực tiễn
         </h2>
         <p className="section-subtitle mx-auto">
-          Từ phát triển nền tảng web, di động hiện đại đến tích hợp AI và hạ tầng cloud, chúng tôi biến ý tưởng thành sản phẩm vượt trội.
+          Từ phát triển phần mềm theo yêu cầu, ứng dụng AI & phân tích dữ liệu đến đào tạo, chuyển giao công nghệ và triển khai hạ tầng thiết bị đồng bộ.
         </p>
       </div>
 
@@ -94,7 +108,7 @@ export function ServiceSection() {
             <p className="mt-3 text-sm font-medium text-red-800">{error}</p>
             <button
               type="button"
-              onClick={fetchServices}
+              onClick={handleRetry}
               className="mt-4 inline-flex items-center gap-2 rounded-full bg-red-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-red-700"
             >
               <RefreshCw className="size-3.5" aria-hidden="true" />

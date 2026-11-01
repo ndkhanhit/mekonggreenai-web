@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "react-toastify";
@@ -18,6 +18,8 @@ export function ContactForm() {
     handleSubmit,
     reset,
     setError,
+    setValue,
+    getValues,
     formState: { errors, isSubmitting },
   } = useForm<ContactFormValues>({
     resolver: zodResolver(contactSchema),
@@ -30,6 +32,15 @@ export function ContactForm() {
       requirements: "",
     },
   });
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const service = params.get("service");
+    if (service && !getValues("requirements")) {
+      setValue("requirements", `Tôi quan tâm và muốn nhận tư vấn về dịch vụ "${service}". `);
+    }
+  }, [getValues, setValue]);
 
   const onSubmit = async (values: ContactFormValues) => {
     try {

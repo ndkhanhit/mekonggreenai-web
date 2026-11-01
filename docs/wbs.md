@@ -44,6 +44,19 @@
 * [x] Tạo UI Component `ServiceSection` hiển thị grid các `ServiceCard` và xử lý state. (path: `frontend/src/components/ServiceSection/ServiceSection.tsx`)
 * [x] Tích hợp `ServiceSection` vào layout trang chủ. (path: `frontend/src/app/page.tsx`)
 
+### Feature 2.2: Trang Giới thiệu Công ty (About Us) & Điều hướng
+
+#### Use Case 2.2.1: Hiển thị câu chuyện, sứ mệnh, giá trị cốt lõi và đội ngũ chuyên gia
+
+**Mô tả:** Cung cấp thông tin tổng quan về năng lực, tầm nhìn, cột mốc phát triển và đội ngũ lãnh đạo của công ty.
+**Dependencies:** Epic 1
+
+**Frontend Tasks:**
+
+* [x] Cập nhật thanh điều hướng `Navbar` và `Footer` bổ sung liên kết `/about`. (path: `frontend/src/components/layout/Navbar.tsx`, `frontend/src/components/layout/Footer.tsx`)
+* [x] Xây dựng trang Giới thiệu công ty (`/about`) với Sứ mệnh, Tầm nhìn, Giá trị cốt lõi, Cột mốc và Đội ngũ chuyên gia. (path: `frontend/src/app/about/page.tsx`)
+* [x] Xây dựng trang `404 Not Found` đồng bộ phong cách Glassmorphism. (path: `frontend/src/app/not-found.tsx`)
+
 ## Epic 3: Portfolio & Case Studies
 
 ### Feature 3.1: Trưng bày dự án tiêu biểu (Projects Portfolio)

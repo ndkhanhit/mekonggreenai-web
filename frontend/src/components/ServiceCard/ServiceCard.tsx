@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 import type { IService } from "@/types/service.types";
 import {
   Globe,
@@ -57,10 +58,13 @@ export function ServiceCard({ service, className }: ServiceCardProps) {
         </p>
       </div>
 
-      <div className="mt-6 flex items-center gap-1.5 text-xs font-semibold text-brand-600 opacity-80 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100">
+      <Link
+        href={`/contact?service=${encodeURIComponent(service.title)}`}
+        className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-brand-600 opacity-80 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100 focus:outline-none focus-visible:underline"
+      >
         <span>Tìm hiểu thêm</span>
         <span aria-hidden="true">&rarr;</span>
-      </div>
+      </Link>
     </article>
   );
 }

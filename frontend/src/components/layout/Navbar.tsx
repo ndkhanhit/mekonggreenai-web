@@ -10,8 +10,9 @@ import { Logo } from "./Logo";
 
 const NAV_LINKS = [
   { href: "/", label: "Trang chủ" },
+  { href: "/about", label: "Về chúng tôi" },
   { href: "/#services", label: "Dịch vụ" },
-  { href: "/portfolio", label: "Dự án" },
+  { href: "/portfolio", label: "Sản phẩm & Giải pháp" },
   { href: "/contact", label: "Liên hệ" },
 ] as const;
 
@@ -32,9 +33,6 @@ function NavbarShell({ pathname }: { pathname: string | null }) {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  // Đóng menu mobile khi chuyển trang
-  useEffect(() => setOpen(false), [pathname]);
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4">
@@ -128,7 +126,7 @@ function NavbarShell({ pathname }: { pathname: string | null }) {
 
 function NavbarWithPathname() {
   const pathname = usePathname();
-  return <NavbarShell pathname={pathname} />;
+  return <NavbarShell key={pathname} pathname={pathname} />;
 }
 
 /**

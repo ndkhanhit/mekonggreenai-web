@@ -83,6 +83,7 @@ graph TD
 | Feature | Description | Status |
 | :--- | :--- | :---: |
 | **Hero & Navigation** | Dynamic hero section with Call-To-Actions, responsive navbar with blur backdrop | ✅ Ready |
+| **About Us Page** | Company mission, vision, core values, milestones, and leadership team (`/about`) | ✅ Ready |
 | **Services Grid** | Interactive cards fetching real-time service offerings from backend API | ✅ Ready |
 | **Portfolio & Detail** | Filterable project showcase and deep-dive case study pages (`/portfolio/[id]`) | ✅ Ready |
 | **Contact Inquiries** | Validated lead collection form storing submissions directly in PostgreSQL | ✅ Ready |
@@ -116,9 +117,9 @@ mekonggreenai/
 └── frontend/                   # Next.js 15 Web Application
     ├── package.json
     ├── tsconfig.json
-    ├── public/images/projects/ # High-resolution project showcase imagery
+    ├── public/images/          # High-resolution project & leadership team imagery
     └── src/
-        ├── app/                # Next.js App Router (Home, Portfolio, Contact)
+        ├── app/                # Next.js App Router (Home, About, Portfolio, Contact)
         ├── components/         # Reusable UI components (Cards, Forms, Navbar, Footer)
         ├── services/api/       # Axios API client modules
         ├── types/              # TypeScript interface definitions
@@ -216,11 +217,10 @@ Base URL: `http://localhost:8095/api/v1`
 curl -X POST http://localhost:8095/api/v1/contacts \
   -H "Content-Type: application/json" \
   -d '{
-    "fullName": "Nguyen Van A",
+    "customer_name": "Nguyen Van A",
     "email": "vana@example.com",
-    "phoneNumber": "0987654321",
-    "companyName": "Tech Corp",
-    "message": "We need consultation on an enterprise AI system."
+    "phone": "0987654321",
+    "requirements": "We need consultation on an enterprise AI system."
   }'
 ```
 

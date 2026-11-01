@@ -12,6 +12,7 @@ import {
   Layers,
   Sparkles,
 } from "lucide-react";
+import { API_BASE_URL } from "@/services/api/httpClient";
 import type { IProject } from "@/types/project.types";
 
 interface PageProps {
@@ -20,7 +21,7 @@ interface PageProps {
 
 async function getProject(id: string): Promise<IProject | null> {
   try {
-    const res = await fetch(`http://localhost:8095/api/v1/projects/${encodeURIComponent(id)}`, {
+    const res = await fetch(`${API_BASE_URL}/api/v1/projects/${encodeURIComponent(id)}`, {
       next: { revalidate: 3600 },
     });
     if (!res.ok) return null;
@@ -32,12 +33,14 @@ async function getProject(id: string): Promise<IProject | null> {
 
 export async function generateStaticParams() {
   try {
-    const res = await fetch("http://localhost:8095/api/v1/projects");
-    if (!res.ok) return [{ id: "1" }, { id: "2" }, { id: "3" }, { id: "4" }, { id: "5" }, { id: "6" }];
+    const res = await fetch(`${API_BASE_URL}/api/v1/projects`);
+    if (!res.ok) {
+      return Array.from({ length: 10 }, (_, i) => ({ id: String(i + 1) }));
+    }
     const projects: IProject[] = await res.json();
     return projects.map((p) => ({ id: String(p.id) }));
   } catch {
-    return [{ id: "1" }, { id: "2" }, { id: "3" }, { id: "4" }, { id: "5" }, { id: "6" }];
+    return Array.from({ length: 10 }, (_, i) => ({ id: String(i + 1) }));
   }
 }
 
@@ -139,15 +142,15 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               </div>
             </section>
 
-            {/* Kết quả & Tác động (Results) */}
+            {/* Kết quả & Phạm vi chức năng (Results) */}
             {project.results && project.results.length > 0 && (
               <section className="rounded-3xl border border-brand-200/60 bg-gradient-to-br from-brand-50/80 via-white/80 to-white/70 p-6 sm:p-8 shadow-glass backdrop-blur-xl">
                 <h2 className="flex items-center gap-2 text-xl font-bold text-ink-950">
                   <CheckCircle2 className="size-5 text-brand-600" aria-hidden="true" />
-                  Kết quả đạt được & Hiệu quả thực tế
+                  Phạm vi chức năng & Giá trị trọng tâm
                 </h2>
                 <p className="mt-2 text-xs text-ink-500">
-                  Các chỉ số đo lường thực tế sau khi giải pháp được đưa vào vận hành:
+                  Các phân hệ nghiệp vụ và đầu ra trọng tâm của giải pháp khi triển khai thực tế:
                 </p>
                 <ul className="mt-6 space-y-4">
                   {project.results.map((result, idx) => (
@@ -172,7 +175,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             <div className="rounded-3xl border border-white/60 bg-white/70 p-6 shadow-glass backdrop-blur-xl">
               <h3 className="flex items-center gap-2 text-base font-bold text-ink-950">
                 <Code2 className="size-4 text-brand-600" aria-hidden="true" />
-                Công nghệ sử dụng
+                Nền tảng công nghệ định hướng
               </h3>
               <div className="mt-4 flex flex-wrap gap-2">
                 {project.technologies.map((tech) => (
@@ -189,35 +192,35 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             {/* Quick summary */}
             <div className="rounded-3xl border border-white/60 bg-white/70 p-6 shadow-glass backdrop-blur-xl">
               <h3 className="text-sm font-bold uppercase tracking-wider text-ink-400">
-                Thông tin dự án
+                Thông tin giải pháp
               </h3>
               <dl className="mt-4 divide-y divide-gray-100 text-xs">
-                <div className="flex justify-between py-2.5">
-                  <dt className="text-ink-500">Khách hàng</dt>
-                  <dd className="font-semibold text-ink-900">{project.client}</dd>
+                <div className="flex justify-between gap-3 py-2.5">
+                  <dt className="shrink-0 text-ink-500">Nhóm đối tượng</dt>
+                  <dd className="text-right font-semibold text-ink-900">{project.client}</dd>
                 </div>
                 <div className="flex justify-between py-2.5">
-                  <dt className="text-ink-500">Thời gian triển khai</dt>
-                  <dd className="font-semibold text-ink-900">{formattedDate}</dd>
+                  <dt className="text-ink-500">Đơn vị phát triển</dt>
+                  <dd className="font-semibold text-ink-900">MEGATECH AI</dd>
                 </div>
                 <div className="flex justify-between py-2.5">
-                  <dt className="text-ink-500">Mô hình</dt>
-                  <dd className="font-semibold text-ink-900">Dedicated Team & Agile</dd>
+                  <dt className="text-ink-500">Phương thức cung cấp</dt>
+                  <dd className="font-semibold text-ink-900">Theo yêu cầu / Cho thuê / Chuyển giao</dd>
                 </div>
               </dl>
             </div>
 
             {/* Need similar project CTA */}
             <div className="rounded-3xl bg-gradient-to-br from-brand-600 to-teal-700 p-6 text-white shadow-xl">
-              <h3 className="text-lg font-bold">Cần giải pháp tương tự?</h3>
+              <h3 className="text-lg font-bold">Cần triển khai giải pháp này?</h3>
               <p className="mt-2 text-xs leading-relaxed text-brand-100">
-                Đội ngũ kỹ sư Mekong Green AI sẵn sàng tư vấn kiến trúc và lộ trình triển khai chi tiết cho doanh nghiệp bạn.
+                Đội ngũ MEGATECH AI sẵn sàng khảo sát quy trình, dữ liệu thực tế và đề xuất cấu hình triển khai phù hợp cho đơn vị của bạn.
               </p>
               <Link
-                href="/contact"
+                href={`/contact?service=${encodeURIComponent(project.name)}`}
                 className="mt-5 inline-flex w-full items-center justify-center rounded-full bg-white px-5 py-2.5 text-xs font-bold text-brand-800 shadow-md transition hover:bg-brand-50"
               >
-                Nhận tư vấn dự án ngay
+                Đăng ký khảo sát & nhận đề xuất
               </Link>
             </div>
           </aside>

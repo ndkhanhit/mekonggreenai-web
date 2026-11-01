@@ -16,16 +16,25 @@ const beVietnam = Be_Vietnam_Pro({
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3010"),
   title: {
-    default: "Mekong Green AI — Công ty Phát triển Phần mềm & Giải pháp AI",
-    template: "%s | Mekong Green AI",
+    default: "MEGATECH AI — Công ty TNHH Công nghệ Mekong Green AI",
+    template: "%s | MEGATECH AI (Mekong Green AI)",
   },
   description:
-    "Mekong Green AI cung cấp dịch vụ phát triển Web, ứng dụng Di động, AI & Dữ liệu, Cloud & DevOps cho doanh nghiệp Việt Nam. Nhận tư vấn miễn phí ngay hôm nay.",
-  keywords: ["công ty phần mềm", "phát triển web", "ứng dụng di động", "AI", "chuyển đổi số", "Cần Thơ"],
+    "Công ty TNHH Công nghệ Mekong Green AI (MEGATECH AI) — Phần mềm, Trí tuệ nhân tạo, Chuyển đổi số, Nghiên cứu và Chuyển giao công nghệ. Trụ sở: 183 Hà Huy Tập, phường Long Xuyên, tỉnh An Giang.",
+  keywords: [
+    "MEGATECH AI",
+    "Mekong Green AI",
+    "công ty phần mềm An Giang",
+    "chuyển đổi số",
+    "trí tuệ nhân tạo",
+    "MGA Coop360",
+    "MGA MicroBiz ERP",
+    "Long Xuyên",
+  ],
   openGraph: {
     type: "website",
     locale: "vi_VN",
-    siteName: "Mekong Green AI",
+    siteName: "MEGATECH AI — Công ty TNHH Công nghệ Mekong Green AI",
   },
 };
 
