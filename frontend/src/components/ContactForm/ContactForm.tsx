@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "react-toastify";
@@ -10,6 +10,9 @@ import { contactApi } from "@/services/api/contactApi";
 import { getErrorMessage, isApiError } from "@/services/api/httpClient";
 import { cn } from "@/utils/cn";
 
+const fieldClassName =
+  "w-full min-w-0 max-w-full scroll-mt-24 rounded-xl border bg-gray-50/70 px-4 py-3 text-base text-ink-900 placeholder:text-ink-400 transition-all focus:bg-white focus:outline-none focus:ring-2 disabled:cursor-not-allowed disabled:opacity-50 lg:text-sm";
+
 export function ContactForm() {
   const [isSuccess, setIsSuccess] = useState(false);
 
@@ -18,8 +21,6 @@ export function ContactForm() {
     handleSubmit,
     reset,
     setError,
-    setValue,
-    getValues,
     formState: { errors, isSubmitting },
   } = useForm<ContactFormValues>({
     resolver: zodResolver(contactSchema),
@@ -32,15 +33,6 @@ export function ContactForm() {
       requirements: "",
     },
   });
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const params = new URLSearchParams(window.location.search);
-    const service = params.get("service");
-    if (service && !getValues("requirements")) {
-      setValue("requirements", `Tôi quan tâm và muốn nhận tư vấn về dịch vụ "${service}". `);
-    }
-  }, [getValues, setValue]);
 
   const onSubmit = async (values: ContactFormValues) => {
     try {
@@ -66,7 +58,7 @@ export function ContactForm() {
   };
 
   return (
-    <div className="w-full max-w-lg mx-auto">
+    <div className="mx-auto w-full min-w-0 max-w-lg">
       {isSuccess && (
         <div
           role="status"
@@ -87,7 +79,7 @@ export function ContactForm() {
         onSubmit={handleSubmit(onSubmit)}
         noValidate
         aria-label="Biểu mẫu liên hệ tư vấn"
-        className="flex flex-col gap-5 rounded-3xl border border-white/60 bg-white/70 p-6 sm:p-8 shadow-glass backdrop-blur-xl"
+        className="flex w-full min-w-0 flex-col gap-5 rounded-3xl border border-white/60 bg-white/70 p-6 shadow-glass backdrop-blur-xl sm:p-8"
       >
         {/* Họ tên */}
         <div>
@@ -104,7 +96,7 @@ export function ContactForm() {
               aria-describedby={errors.customer_name ? "customer_name-error" : undefined}
               disabled={isSubmitting}
               className={cn(
-                "w-full rounded-xl border bg-gray-50/70 px-4 py-3 text-sm text-ink-900 placeholder:text-ink-400 transition-all focus:bg-white focus:outline-none focus:ring-2 disabled:cursor-not-allowed disabled:opacity-50",
+                fieldClassName,
                 errors.customer_name
                   ? "border-red-400 focus:border-red-500 focus:ring-red-200"
                   : "border-gray-200 focus:border-brand-500 focus:ring-brand-200"
@@ -120,8 +112,8 @@ export function ContactForm() {
         </div>
 
         {/* Email & Số điện thoại (2 cột trên desktop) */}
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-          <div>
+        <div className="grid min-w-0 grid-cols-1 gap-5 sm:grid-cols-2">
+          <div className="min-w-0">
             <label htmlFor="email" className="block text-sm font-semibold text-ink-800">
               Email công việc <span className="text-red-500" aria-hidden="true">*</span>
             </label>
@@ -135,7 +127,7 @@ export function ContactForm() {
                 aria-describedby={errors.email ? "email-error" : undefined}
                 disabled={isSubmitting}
                 className={cn(
-                  "w-full rounded-xl border bg-gray-50/70 px-4 py-3 text-sm text-ink-900 placeholder:text-ink-400 transition-all focus:bg-white focus:outline-none focus:ring-2 disabled:cursor-not-allowed disabled:opacity-50",
+                  fieldClassName,
                   errors.email
                     ? "border-red-400 focus:border-red-500 focus:ring-red-200"
                     : "border-gray-200 focus:border-brand-500 focus:ring-brand-200"
@@ -150,7 +142,7 @@ export function ContactForm() {
             )}
           </div>
 
-          <div>
+          <div className="min-w-0">
             <label htmlFor="phone" className="block text-sm font-semibold text-ink-800">
               Số điện thoại <span className="text-red-500" aria-hidden="true">*</span>
             </label>
@@ -164,7 +156,7 @@ export function ContactForm() {
                 aria-describedby={errors.phone ? "phone-error" : undefined}
                 disabled={isSubmitting}
                 className={cn(
-                  "w-full rounded-xl border bg-gray-50/70 px-4 py-3 text-sm text-ink-900 placeholder:text-ink-400 transition-all focus:bg-white focus:outline-none focus:ring-2 disabled:cursor-not-allowed disabled:opacity-50",
+                  fieldClassName,
                   errors.phone
                     ? "border-red-400 focus:border-red-500 focus:ring-red-200"
                     : "border-gray-200 focus:border-brand-500 focus:ring-brand-200"
@@ -189,12 +181,12 @@ export function ContactForm() {
             <textarea
               id="requirements"
               rows={4}
-              placeholder="Chia sẻ về mục tiêu, ngân sách dự kiến, tính năng mong muốn..."
+              placeholder="Tôi quan tâm và muốn nhận tư vấn về dịch vụ..."
               aria-invalid={!!errors.requirements}
               aria-describedby={errors.requirements ? "requirements-error" : undefined}
               disabled={isSubmitting}
               className={cn(
-                "w-full rounded-xl border bg-gray-50/70 px-4 py-3 text-sm text-ink-900 placeholder:text-ink-400 transition-all focus:bg-white focus:outline-none focus:ring-2 disabled:cursor-not-allowed disabled:opacity-50",
+                fieldClassName,
                 errors.requirements
                   ? "border-red-400 focus:border-red-500 focus:ring-red-200"
                   : "border-gray-200 focus:border-brand-500 focus:ring-brand-200"

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowUpRight, Building2 } from "lucide-react";
 import type { IProject } from "@/types/project.types";
 import { cn } from "@/utils/cn";
+import { resolveProjectImageUrl } from "@/utils/projectImage";
 
 interface ProjectCardProps {
   project: IProject;
@@ -12,7 +13,7 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project, className, priority = false }: ProjectCardProps) {
-  const imageUrl = project.image_url || "/images/projects/agrisense.jpg";
+  const imageUrl = resolveProjectImageUrl(project.image_url);
 
   return (
     <Link
@@ -28,6 +29,7 @@ export function ProjectCard({ project, className, priority = false }: ProjectCar
         src={imageUrl}
         alt={`Ảnh dự án ${project.name} triển khai cho ${project.client}`}
         fill
+        unoptimized={imageUrl.includes("/uploads/")}
         priority={priority}
         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
         className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"

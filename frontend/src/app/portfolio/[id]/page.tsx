@@ -6,14 +6,16 @@ import type { Metadata } from "next";
 import {
   ArrowLeft,
   Building2,
-  Calendar,
   CheckCircle2,
   Code2,
+  Lightbulb,
   Layers,
   Sparkles,
+  Target,
 } from "lucide-react";
 import { API_BASE_URL } from "@/services/api/httpClient";
 import type { IProject } from "@/types/project.types";
+import { resolveProjectImageUrl } from "@/utils/projectImage";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -22,7 +24,7 @@ interface PageProps {
 async function getProject(id: string): Promise<IProject | null> {
   try {
     const res = await fetch(`${API_BASE_URL}/api/v1/projects/${encodeURIComponent(id)}`, {
-      next: { revalidate: 3600 },
+      next: { revalidate: 60 },
     });
     if (!res.ok) return null;
     return await res.json();
@@ -55,12 +57,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   return {
-    title: `${project.name} — Khách hàng: ${project.client}`,
+    title: `${project.name} — ${project.category}`,
     description: project.description.slice(0, 160),
     openGraph: {
-      title: `${project.name} | Case Study Mekong Green AI`,
+      title: `${project.name} | Giải pháp MEGATECH AI`,
       description: project.description.slice(0, 160),
-      images: project.image_url ? [{ url: project.image_url }] : [],
+      images: project.image_url ? [{ url: resolveProjectImageUrl(project.image_url) }] : [],
     },
   };
 }
@@ -73,12 +75,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
     notFound();
   }
 
-  const imageUrl = project.image_url || "/images/projects/agrisense.jpg";
-  const formattedDate = new Date(project.created_at).toLocaleDateString("vi-VN", {
-    month: "long",
-    year: "numeric",
-  });
-
+  const imageUrl = resolveProjectImageUrl(project.image_url);
   return (
     <div className="relative pt-28 pb-20">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -98,16 +95,14 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           <div className="flex flex-wrap items-center gap-3 text-xs font-medium text-ink-500">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-200 bg-brand-50 px-3 py-1 font-semibold text-brand-700">
               <Sparkles className="size-3 text-brand-500" aria-hidden="true" />
-              Case Study
+              {project.challenge || project.solution ? "Case Study" : "Sản phẩm & giải pháp"}
             </span>
             <span className="inline-flex items-center gap-1.5 text-ink-600">
               <Building2 className="size-3.5 text-brand-600" aria-hidden="true" />
               {project.client}
             </span>
-            <span aria-hidden="true">•</span>
-            <span className="inline-flex items-center gap-1.5 text-ink-500">
-              <Calendar className="size-3.5" aria-hidden="true" />
-              {formattedDate}
+            <span className="rounded-full bg-gray-100 px-3 py-1 text-ink-600">
+              {project.category}
             </span>
           </div>
 
@@ -122,6 +117,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             src={imageUrl}
             alt={`Ảnh dự án ${project.name}`}
             fill
+            unoptimized={imageUrl.includes("/uploads/")}
             priority
             sizes="(max-width: 1280px) 100vw, 1200px"
             className="object-cover"
@@ -132,25 +128,48 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-[1.8fr_1.2fr]">
           {/* Main Description */}
           <div className="space-y-8">
+            {project.challenge && (
+              <section className="rounded-3xl border border-amber-100 bg-amber-50/70 p-6 shadow-glass backdrop-blur-xl sm:p-8">
+                <h2 className="flex items-center gap-2 text-xl font-bold text-ink-950">
+                  <Target className="size-5 text-amber-600" aria-hidden="true" />
+                  Bối cảnh & bài toán
+                </h2>
+                <div className="mt-4 whitespace-pre-line text-base leading-relaxed text-ink-600">
+                  {project.challenge}
+                </div>
+              </section>
+            )}
+
             <section className="rounded-3xl border border-white/60 bg-white/70 p-6 sm:p-8 shadow-glass backdrop-blur-xl">
               <h2 className="flex items-center gap-2 text-xl font-bold text-ink-950">
                 <Layers className="size-5 text-brand-600" aria-hidden="true" />
-                Tổng quan dự án & Bối cảnh
+                Giới thiệu giải pháp
               </h2>
               <div className="mt-4 text-base leading-relaxed text-ink-600 whitespace-pre-line">
                 {project.description}
               </div>
             </section>
 
-            {/* Kết quả & Phạm vi chức năng (Results) */}
+            {project.solution && (
+              <section className="rounded-3xl border border-teal-100 bg-teal-50/60 p-6 shadow-glass backdrop-blur-xl sm:p-8">
+                <h2 className="flex items-center gap-2 text-xl font-bold text-ink-950">
+                  <Lightbulb className="size-5 text-teal-700" aria-hidden="true" />
+                  Cách giải quyết
+                </h2>
+                <div className="mt-4 whitespace-pre-line text-base leading-relaxed text-ink-600">
+                  {project.solution}
+                </div>
+              </section>
+            )}
+
             {project.results && project.results.length > 0 && (
               <section className="rounded-3xl border border-brand-200/60 bg-gradient-to-br from-brand-50/80 via-white/80 to-white/70 p-6 sm:p-8 shadow-glass backdrop-blur-xl">
                 <h2 className="flex items-center gap-2 text-xl font-bold text-ink-950">
                   <CheckCircle2 className="size-5 text-brand-600" aria-hidden="true" />
-                  Phạm vi chức năng & Giá trị trọng tâm
+                  Phạm vi chức năng & Giá trị hướng đến
                 </h2>
                 <p className="mt-2 text-xs text-ink-500">
-                  Các phân hệ nghiệp vụ và đầu ra trọng tâm của giải pháp khi triển khai thực tế:
+                  Các chức năng và giá trị trọng tâm được mô tả cho giải pháp. Kết quả đo lường chỉ nên công bố khi có dữ liệu xác nhận.
                 </p>
                 <ul className="mt-6 space-y-4">
                   {project.results.map((result, idx) => (

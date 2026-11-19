@@ -39,10 +39,25 @@ public class Project {
     @Column(nullable = false, columnDefinition = "TEXT")
     private String results;
 
+    @Column(nullable = false, columnDefinition = "TEXT")
+    private String challenge = "";
+
+    @Column(nullable = false, columnDefinition = "TEXT")
+    private String solution = "";
+
+    @Column(nullable = false, length = 120)
+    private String category = "Giải pháp số";
+
+    @Column(nullable = false)
+    private boolean featured;
+
+    @Column(nullable = false)
+    private boolean published = true;
+
     @Column(name = "created_at", nullable = false, insertable = false, updatable = false)
     private OffsetDateTime createdAt;
 
-    protected Project() {
+    public Project() {
         // Required by JPA
     }
 
@@ -72,6 +87,52 @@ public class Project {
 
     public String getResults() {
         return results;
+    }
+
+    public String getChallenge() {
+        return challenge;
+    }
+
+    public String getSolution() {
+        return solution;
+    }
+
+    public String getCategory() {
+        return category;
+    }
+
+    public boolean isFeatured() {
+        return featured;
+    }
+
+    public boolean isPublished() {
+        return published;
+    }
+
+    public void update(
+            String name,
+            String client,
+            String description,
+            String technologies,
+            String imageUrl,
+            String results,
+            String challenge,
+            String solution,
+            String category,
+            boolean featured,
+            boolean published
+    ) {
+        this.name = name;
+        this.client = client;
+        this.description = description;
+        this.technologies = technologies;
+        this.imageUrl = imageUrl;
+        this.results = results;
+        this.challenge = challenge;
+        this.solution = solution;
+        this.category = category;
+        this.featured = featured;
+        this.published = published;
     }
 
     public OffsetDateTime getCreatedAt() {

@@ -7,13 +7,13 @@ import type { IProject } from "@/types/project.types";
 export const metadata: Metadata = {
   title: "Sản phẩm & Giải pháp chiến lược (MGA Ecosystem)",
   description:
-    "Khám phá 10 sản phẩm và giải pháp phần mềm, trí tuệ nhân tạo, IoT và chuyển đổi số chiến lược của Công ty TNHH Công nghệ Mekong Green AI (MEGATECH AI).",
+    "Khám phá sản phẩm, case study và giải pháp phần mềm, trí tuệ nhân tạo, IoT, chuyển đổi số của Công ty TNHH Công nghệ Mekong Green AI (MEGATECH AI).",
 };
 
 async function getProjects(): Promise<IProject[]> {
   try {
     const res = await fetch(`${API_BASE_URL}/api/v1/projects`, {
-      next: { revalidate: 3600 },
+      next: { revalidate: 60 },
     });
     if (!res.ok) return [];
     return await res.json();

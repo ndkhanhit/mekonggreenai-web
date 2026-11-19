@@ -1,6 +1,9 @@
 import axios, { AxiosError } from "axios";
 
-export const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8095";
+const configuredApiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL?.trim() || "http://localhost:8095";
+export const API_BASE_URL = configuredApiBaseUrl
+  .replace(/\/+$/, "")
+  .replace(/\/api\/v1$/i, "");
 
 /** Axios instance dùng chung cho mọi API call tới backend Spring Boot. */
 export const httpClient = axios.create({

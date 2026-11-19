@@ -165,11 +165,18 @@ Navigate to the `backend/` directory:
 cd backend
 ```
 
-Build and run the Spring Boot application:
+Configure the account used to access the admin workspace, then run the Spring Boot application. In PowerShell, set both values in the same terminal before starting the backend:
 
-```bash
-mvn clean spring-boot:run
+```powershell
+$env:SERVER_ADDRESS = "127.0.0.1"
+$env:ADMIN_USERNAME = "admin"
+$env:ADMIN_PASSWORD = "change-this-to-a-strong-password"
+mvn spring-boot:run
 ```
+
+Use your own strong password. The admin API stays unavailable until both credential variables are set. Binding to `127.0.0.1` keeps this local demo on the same computer; a deployed site must use HTTPS and secure deployment secrets. Keep this terminal open while the backend is running.
+
+For repeated local demos, run `backend/run-local-demo.ps1`. It reads the ignored local file `backend/.env.local`, starts PostgreSQL and Redis, then launches the backend with the same admin credentials each time.
 
 The backend server will automatically run Flyway migrations and start listening on:
 👉 **`http://localhost:8095`**
@@ -199,6 +206,10 @@ npm run dev
 Open your browser at:
 👉 **`http://localhost:3000`**
 
+Open **`http://localhost:3000/admin`** to manage consultation requests, services, products, and public case study content. The admin API verifies the configured credentials on every request. New products and services can be saved as drafts or published. Product images can be selected from the computer; JPG, PNG, WebP, and GIF files up to 8 MB are stored by the backend and shown on the public portfolio.
+
+Uploaded images are stored in `backend/uploads` by default. On a deployed backend, set `APP_UPLOAD_DIR` to a writable persistent volume so image files remain available after the service restarts or is redeployed.
+
 ---
 
 ## 📡 API Reference
@@ -211,6 +222,12 @@ Base URL: `http://localhost:8095/api/v1`
 | `GET` | `/projects` | Retrieve all portfolio projects with details |
 | `GET` | `/projects/{id}` | Get detailed case study for a specific project |
 | `POST` | `/contacts` | Submit a customer consultation inquiry |
+| `GET` | `/admin/contacts` | List inquiries (admin credentials required) |
+| `PATCH` | `/admin/contacts/{id}/status` | Update an inquiry status (admin credentials required) |
+| `GET`, `POST`, `PUT`, `DELETE` | `/admin/projects` | Manage products, publication, featured items, and case study sections (admin credentials required) |
+| `GET`, `POST`, `PUT`, `DELETE` | `/admin/services` | Manage public service content (admin credentials required) |
+| `POST` | `/admin/uploads` | Upload a portfolio image (multipart field `file`, admin credentials required) |
+| `GET` | `/uploads/{filename}` | Serve a previously uploaded public image |
 
 ### Example Contact Request:
 ```bash
@@ -233,8 +250,10 @@ Database evolution is managed via **Flyway**:
 - `V1__Create_services_table.sql`: Creates core services definition table.
 - `V2__Create_projects_table.sql`: Creates portfolio projects and technical metadata table.
 - `V3__Create_contacts_table.sql`: Creates client consultation leads table.
-- `V4__Add_results_to_projects.sql`: Adds measurable KPI/outcome metrics column to projects.
-- `V5__Seed_sample_data.sql`: Seeds enterprise-grade software services and real-world case studies.
+- `V4__Add_results_to_projects.sql`: Adds a text field for project scope and stated outcomes.
+- `V5__Seed_sample_data.sql`: Seeds sample software services and product profiles.
+- `V6__Update_megatech_ai_profile_data.sql`: Loads the current MEGATECH AI service and product catalog.
+- `V7__Add_admin_content_management.sql`: Adds draft/publication, featured display, category, and case study fields for admin-managed content.
 
 ---
 
@@ -244,11 +263,15 @@ Database evolution is managed via **Flyway**:
 | Variable | Default Value | Description |
 | :--- | :--- | :--- |
 | `SERVER_PORT` | `8095` | HTTP port for the backend server |
+| `SERVER_ADDRESS` | `0.0.0.0` | Network interface used by the backend (`127.0.0.1` for local-only access) |
 | `DB_HOST` | `localhost` | PostgreSQL host |
 | `DB_PORT` | `5442` | PostgreSQL port |
 | `DB_NAME` | `company_db` | Database name |
 | `DB_USERNAME` | `company` | Database user |
 | `DB_PASSWORD` | `company_secret` | Database password |
+| `ADMIN_USERNAME` | *(required)* | Username for the admin workspace |
+| `ADMIN_PASSWORD` | *(required)* | Password for the admin workspace |
+| `APP_UPLOAD_DIR` | `./uploads` | Directory for uploaded portfolio images; use a persistent volume in deployment |
 | `REDIS_HOST` | `localhost` | Redis host |
 | `REDIS_PORT` | `6392` | Redis port |
 | `CORS_ALLOWED_ORIGINS` | `http://localhost:3000,http://localhost:3010` | Allowed origins for CORS |

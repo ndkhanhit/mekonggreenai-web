@@ -85,6 +85,10 @@ public class Contact {
         return status;
     }
 
+    public void updateStatus(ContactStatus status) {
+        this.status = status;
+    }
+
     public OffsetDateTime getCreatedAt() {
         return createdAt;
     }

@@ -6,7 +6,12 @@ export interface IProject {
   description: string;
   technologies: string[];
   image_url: string | null;
-  /** Các kết quả nổi bật của dự án (hiển thị ở trang chi tiết). */
+  /** Các kết quả hoặc giá trị trọng tâm được biên tập cho case study. */
   results: string[];
+  challenge: string;
+  solution: string;
+  category: string;
+  featured: boolean;
+  published: boolean;
   created_at: string;
 }

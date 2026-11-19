@@ -1,0 +1,43 @@
+/* Admin-only motion and neutral surfaces. Public pages retain the original global styles. */
+.admin-root {
+  --shadow-glass: 0 1px 0 0 rgb(255 255 255 / 0.8) inset, 0 8px 24px -14px rgb(15 23 42 / 0.16);
+  background-color: #f8fafc;
+}
+.admin-root .glass {
+  border-color: rgb(226 232 240 / 0.8);
+  background-color: rgb(255 255 255 / 0.94);
+  backdrop-filter: none;
+  box-shadow: var(--shadow-glass);
+}
+.admin-root .eyebrow {
+  backdrop-filter: none;
+}
+.admin-root .skeleton {
+  background: rgb(226 232 240 / 0.65);
+  animation: none;
+}
+.admin-root .btn-primary {
+  background-image: none;
+  background-color: var(--color-brand-700);
+  box-shadow: 0 6px 16px -8px oklch(0.508 0.118 165.61 / 0.45);
+  transition: background-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+.admin-root .btn-primary:hover {
+  background-color: var(--color-brand-800);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px -8px oklch(0.432 0.095 166.91 / 0.35);
+}
+.admin-root .enter-fade {
+  animation: admin-enter-fade 220ms ease-out both;
+}
+.admin-root .enter-up {
+  animation: admin-enter-up 260ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+@keyframes admin-enter-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes admin-enter-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}

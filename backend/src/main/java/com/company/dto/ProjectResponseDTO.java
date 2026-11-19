@@ -19,6 +19,11 @@ public record ProjectResponseDTO(
         List<String> technologies,
         @JsonProperty("image_url") String imageUrl,
         List<String> results,
+        String challenge,
+        String solution,
+        String category,
+        boolean featured,
+        boolean published,
         @JsonProperty("created_at") OffsetDateTime createdAt
 ) implements Serializable {
 
@@ -31,6 +36,11 @@ public record ProjectResponseDTO(
                 split(entity.getTechnologies(), ","),
                 entity.getImageUrl(),
                 split(entity.getResults(), "\n"),
+                entity.getChallenge(),
+                entity.getSolution(),
+                entity.getCategory(),
+                entity.isFeatured(),
+                entity.isPublished(),
                 entity.getCreatedAt()
         );
     }

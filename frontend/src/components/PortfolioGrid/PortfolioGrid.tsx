@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { Search, Sparkles } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
 import type { IProject } from "@/types/project.types";
 import { ProjectCard } from "@/components/ProjectCard/ProjectCard";
 
@@ -10,53 +10,20 @@ interface PortfolioGridProps {
   initialProjects: IProject[];
 }
 
-const CATEGORIES = [
-  { id: "all", label: "Tất cả giải pháp" },
-  { id: "coop_agri", label: "HTX & Nông nghiệp – Thủy sản" },
-  { id: "enterprise", label: "Doanh nghiệp & Truy xuất" },
-  { id: "health_tourism", label: "Y tế & Du lịch thông minh" },
-  { id: "ai_iot", label: "AI & IoT" },
-] as const;
-
 export function PortfolioGrid({ initialProjects }: PortfolioGridProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
 
+  const categories = useMemo(() => [
+    { id: "all", label: "Tất cả giải pháp" },
+    ...Array.from(new Set(initialProjects.map((project) => project.category).filter(Boolean)))
+      .sort((left, right) => left.localeCompare(right, "vi"))
+      .map((category) => ({ id: category, label: category })),
+  ], [initialProjects]);
+
   const filteredProjects = useMemo(() => {
     return initialProjects.filter((project) => {
-      const techLower = project.technologies.map((t) => t.toLowerCase()).join(" ");
-      const textLower = `${project.name} ${project.client} ${project.description}`.toLowerCase();
-
-      let matchCat = true;
-      if (selectedCategory === "coop_agri") {
-        matchCat =
-          textLower.includes("coop360") ||
-          textLower.includes("smartrice") ||
-          textLower.includes("aquaai") ||
-          textLower.includes("mushroom") ||
-          textLower.includes("insecttrap") ||
-          textLower.includes("hợp tác xã");
-      } else if (selectedCategory === "enterprise") {
-        matchCat =
-          textLower.includes("microbiz") ||
-          textLower.includes("tracehub") ||
-          textLower.includes("innovation hub") ||
-          textLower.includes("sale ai");
-      } else if (selectedCategory === "health_tourism") {
-        matchCat =
-          textLower.includes("chroniccare") ||
-          textLower.includes("smarttourism") ||
-          textLower.includes("y tế") ||
-          textLower.includes("du lịch");
-      } else if (selectedCategory === "ai_iot") {
-        matchCat =
-          techLower.includes("ai") ||
-          techLower.includes("iot") ||
-          techLower.includes("mqtt") ||
-          techLower.includes("vision") ||
-          techLower.includes("chatbot") ||
-          textLower.includes("ai");
-      }
+      const matchCat = selectedCategory === "all" || project.category === selectedCategory;
 
       // Search filter
       const q = searchQuery.trim().toLowerCase();
@@ -64,7 +31,10 @@ export function PortfolioGrid({ initialProjects }: PortfolioGridProps) {
         !q ||
         project.name.toLowerCase().includes(q) ||
         project.client.toLowerCase().includes(q) ||
+        (project.category ?? "").toLowerCase().includes(q) ||
         project.description.toLowerCase().includes(q) ||
+        (project.challenge ?? "").toLowerCase().includes(q) ||
+        (project.solution ?? "").toLowerCase().includes(q) ||
         project.technologies.some((t) => t.toLowerCase().includes(q));
 
       return matchCat && matchSearch;
@@ -77,14 +47,14 @@ export function PortfolioGrid({ initialProjects }: PortfolioGridProps) {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         {/* Category Pills */}
         <div className="flex flex-wrap gap-2">
-          {CATEGORIES.map((cat) => {
+          {categories.map((cat) => {
             const active = selectedCategory === cat.id;
             return (
               <button
                 key={cat.id}
                 type="button"
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`rounded-full px-4 py-2 text-xs font-semibold transition-all duration-300 ${
+                className={`rounded-full px-4 py-2 text-xs font-semibold transition-colors duration-200 ${
                   active
                     ? "bg-brand-600 text-white shadow-md shadow-brand-500/25"
                     : "glass text-ink-600 hover:bg-white hover:text-ink-900"
@@ -104,7 +74,7 @@ export function PortfolioGrid({ initialProjects }: PortfolioGridProps) {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Tìm theo tên, công nghệ..."
-            className="w-full rounded-full border border-gray-200 bg-white/70 py-2 pl-9 pr-4 text-xs text-ink-900 placeholder:text-ink-400 backdrop-blur-md transition focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-200"
+            className="w-full rounded-full border border-gray-200 bg-white/70 py-2 pl-9 pr-4 text-xs text-ink-900 placeholder:text-ink-400  transition focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-200"
           />
         </div>
       </div>
@@ -112,27 +82,28 @@ export function PortfolioGrid({ initialProjects }: PortfolioGridProps) {
       {/* Projects Grid / Masonry */}
       <div className="mt-8">
         {filteredProjects.length === 0 ? (
-          <div className="rounded-3xl border border-white/60 bg-white/50 p-12 text-center backdrop-blur-md">
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="rounded-3xl border border-white/60 bg-white/50 p-12 text-center backdrop-blur-md"
+          >
             <Sparkles className="mx-auto size-8 text-brand-400" />
             <h3 className="mt-3 text-base font-bold text-ink-900">Không tìm thấy dự án phù hợp</h3>
             <p className="mt-1 text-xs text-ink-500">
               Hãy thử từ khóa khác hoặc chuyển sang danh mục &ldquo;Tất cả&rdquo;.
             </p>
-          </div>
+          </motion.div>
         ) : (
-          <motion.div
-            layout
-            className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
-          >
-            <AnimatePresence>
+          <motion.div layout className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <AnimatePresence mode="popLayout">
               {filteredProjects.map((project, idx) => (
                 <motion.div
                   key={project.id}
                   layout
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.3, delay: idx * 0.05 }}
+                  initial={{ opacity: 0, scale: 0.92, y: 18 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.92, y: 12 }}
+                  transition={{ duration: 0.35, delay: idx * 0.04, ease: "easeOut" }}
                 >
                   <ProjectCard project={project} />
                 </motion.div>

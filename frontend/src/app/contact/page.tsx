@@ -153,7 +153,7 @@ export default function ContactPage() {
           </div>
 
           {/* Right Column: ContactForm (UC-4.1.1.9) */}
-          <div>
+          <div className="min-w-0">
             <ContactForm />
           </div>
         </div>

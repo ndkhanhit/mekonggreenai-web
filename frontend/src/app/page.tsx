@@ -95,7 +95,7 @@ const WORKFLOW_STEPS = [
 async function getFeaturedProjects(): Promise<IProject[]> {
   try {
     const res = await fetch(`${API_BASE_URL}/api/v1/projects`, {
-      next: { revalidate: 3600 },
+      next: { revalidate: 60 },
     });
     if (!res.ok) return [];
     const data: IProject[] = await res.json();

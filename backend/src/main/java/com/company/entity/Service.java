@@ -32,6 +32,9 @@ public class Service {
     @Column(nullable = false, length = 50)
     private String icon;
 
+    @Column(nullable = false)
+    private boolean published = true;
+
     @Column(name = "created_at", nullable = false, insertable = false, updatable = false)
     private OffsetDateTime createdAt;
 
@@ -39,10 +42,11 @@ public class Service {
         // Required by JPA
     }
 
-    public Service(String title, String description, String icon) {
+    public Service(String title, String description, String icon, boolean published) {
         this.title = title;
         this.description = description;
         this.icon = icon;
+        this.published = published;
     }
 
     public Long getId() {
@@ -59,6 +63,17 @@ public class Service {
 
     public String getIcon() {
         return icon;
+    }
+
+    public boolean isPublished() {
+        return published;
+    }
+
+    public void update(String title, String description, String icon, boolean published) {
+        this.title = title;
+        this.description = description;
+        this.icon = icon;
+        this.published = published;
     }
 
     public OffsetDateTime getCreatedAt() {

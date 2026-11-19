@@ -15,6 +15,7 @@ public record ServiceResponseDTO(
         String title,
         String description,
         String icon,
+        boolean published,
         @JsonProperty("created_at") OffsetDateTime createdAt
 ) implements Serializable {
 
@@ -24,6 +25,7 @@ public record ServiceResponseDTO(
                 entity.getTitle(),
                 entity.getDescription(),
                 entity.getIcon(),
+                entity.isPublished(),
                 entity.getCreatedAt()
         );
     }

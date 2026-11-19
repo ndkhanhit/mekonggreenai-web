@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Be_Vietnam_Pro } from "next/font/google";
-import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { SiteChrome } from "@/components/layout/SiteChrome";
 import { BackgroundDecor } from "@/components/layout/BackgroundDecor";
 import { ToastProvider } from "@/components/providers/ToastProvider";
 import "./globals.css";
@@ -53,11 +53,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Bỏ qua tới nội dung chính
         </a>
         <BackgroundDecor />
-        <Navbar />
-        <main id="main-content" className="flex-1">
-          {children}
-        </main>
-        <Footer />
+        <SiteChrome footer={<Footer />}>{children}</SiteChrome>
         <ToastProvider />
       </body>
     </html>

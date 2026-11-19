@@ -13,4 +13,8 @@ import java.util.List;
 public interface ProjectRepository extends JpaRepository<Project, Long> {
 
     List<Project> findAllByOrderByCreatedAtDesc();
+
+    List<Project> findAllByPublishedTrueOrderByFeaturedDescCreatedAtDesc();
+
+    java.util.Optional<Project> findByIdAndPublishedTrue(Long id);
 }

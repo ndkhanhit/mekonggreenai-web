@@ -5,5 +5,6 @@ export interface IService {
   description: string;
   /** Khóa icon Lucide, ví dụ: "globe", "smartphone", "brain". */
   icon: string;
+  published: boolean;
   created_at: string;
 }
