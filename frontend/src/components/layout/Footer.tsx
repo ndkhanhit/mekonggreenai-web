@@ -36,10 +36,7 @@ async function CurrentYear() {
 export function Footer() {
   return (
     <footer className="relative mt-24 overflow-hidden bg-ink-950 text-ink-300">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-40 left-1/2 h-80 w-[48rem] -translate-x-1/2 rounded-full bg-brand-500/20 blur-3xl"
-      />
+      <div className="pointer-events-none absolute -top-40 left-1/2 h-80 w-[48rem] -translate-x-1/2 rounded-full bg-brand-500/20 blur-3xl" />
       <div className="relative mx-auto grid max-w-6xl gap-10 px-6 py-16 md:grid-cols-[1.45fr_0.9fr_1.1fr_1.35fr]">
         <div>
           <Logo inverted />

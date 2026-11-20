@@ -18,16 +18,16 @@ export function ProjectCard({ project, className, priority = false }: ProjectCar
   return (
     <Link
       href={`/portfolio/${project.id}`}
-      aria-label={`Xem chi tiết dự án: ${project.name} - Khách hàng: ${project.client}`}
+      aria-label={`Xem chi tiết giải pháp: ${project.name} - Nhóm khách hàng: ${project.client}`}
       className={cn(
         "group relative block aspect-[4/3] w-full overflow-hidden rounded-2xl border border-white/20 bg-ink-900 shadow-md transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500",
         className
       )}
     >
-      {/* Banner image with smooth zoom */}
+      {/* Chuyển động ảnh nhẹ để giữ nội dung ổn định khi rê chuột. */}
       <Image
         src={imageUrl}
-        alt={`Ảnh dự án ${project.name} triển khai cho ${project.client}`}
+        alt={`Ảnh minh họa giải pháp ${project.name}`}
         fill
         unoptimized={imageUrl.includes("/uploads/")}
         priority={priority}
@@ -39,7 +39,7 @@ export function ProjectCard({ project, className, priority = false }: ProjectCar
       <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent transition-opacity duration-300 group-hover:opacity-90" />
 
       {/* Default content (visible at bottom) */}
-      <div className="absolute inset-x-0 bottom-0 p-6 text-white transition-transform duration-300 ease-out group-hover:-translate-y-2">
+      <div className="absolute inset-x-0 bottom-0 p-6 text-white transition-transform duration-500 group-hover:-translate-y-2">
         <div className="flex items-center gap-2 text-xs font-medium text-brand-300">
           <Building2 className="size-3.5" aria-hidden="true" />
           <span>{project.client}</span>
@@ -72,7 +72,7 @@ export function ProjectCard({ project, className, priority = false }: ProjectCar
             {project.description}
           </p>
           <div className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-brand-300">
-            <span>Xem case study</span>
+            <span>{project.challenge || project.solution ? "Xem case study" : "Xem giải pháp"}</span>
             <ArrowUpRight className="size-3.5" aria-hidden="true" />
           </div>
         </div>

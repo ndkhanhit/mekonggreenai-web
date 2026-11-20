@@ -17,13 +17,6 @@ import { ProjectCard } from "@/components/ProjectCard/ProjectCard";
 import { API_BASE_URL } from "@/services/api/httpClient";
 import type { IProject } from "@/types/project.types";
 
-const METRICS = [
-  { value: "06", label: "Lĩnh vực dịch vụ cốt lõi" },
-  { value: "10", label: "Sản phẩm & giải pháp MGA" },
-  { value: "07", label: "Bước quy trình triển khai" },
-  { value: "33", label: "Ngành nghề đăng ký" },
-];
-
 const TARGET_SECTORS = [
   {
     icon: Building2,
@@ -92,7 +85,7 @@ const WORKFLOW_STEPS = [
   },
 ];
 
-async function getFeaturedProjects(): Promise<IProject[]> {
+async function getProjects(): Promise<IProject[]> {
   try {
     const res = await fetch(`${API_BASE_URL}/api/v1/projects`, {
       next: { revalidate: 60 },
@@ -105,8 +98,27 @@ async function getFeaturedProjects(): Promise<IProject[]> {
   }
 }
 
+async function getServiceCount(): Promise<number> {
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/v1/services`, { next: { revalidate: 60 } });
+    if (!res.ok) return 0;
+    const services: unknown[] = await res.json();
+    return services.length;
+  } catch {
+    return 0;
+  }
+}
+
 export default async function HomePage() {
-  const featuredProjects = await getFeaturedProjects();
+  const [projects, serviceCount] = await Promise.all([getProjects(), getServiceCount()]);
+  const featuredProjects = projects.filter((project) => project.featured).slice(0, 6);
+  const homepageProjects = featuredProjects;
+  const metrics = [
+    { value: String(serviceCount).padStart(2, "0"), label: "Lĩnh vực dịch vụ cốt lõi" },
+    { value: String(projects.length).padStart(2, "0"), label: "Sản phẩm & giải pháp MGA" },
+    { value: "07", label: "Bước quy trình triển khai" },
+    { value: "33", label: "Ngành nghề đăng ký" },
+  ];
 
   return (
     <div className="relative pt-24 pb-16">
@@ -137,14 +149,14 @@ export default async function HomePage() {
               <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
             <Link href="/portfolio" className="btn-ghost text-base px-8 py-3.5">
-              <span>Khám phá 10 giải pháp MGA</span>
+              <span>Khám phá {projects.length} giải pháp MGA</span>
               <ArrowUpRight className="size-4" aria-hidden="true" />
             </Link>
           </div>
 
           {/* Metrics bar */}
           <div className="mt-16 grid grid-cols-2 gap-4 rounded-3xl border border-white/60 bg-white/65 p-6 shadow-glass backdrop-blur-xl sm:grid-cols-4">
-            {METRICS.map((metric) => (
+            {metrics.map((metric) => (
               <div key={metric.label} className="text-center">
                 <div className="text-2xl font-extrabold text-ink-950 sm:text-4xl text-gradient">
                   {metric.value}
@@ -180,7 +192,7 @@ export default async function HomePage() {
               return (
                 <div
                   key={sector.title}
-                  className="rounded-2xl border border-gray-100 bg-white/75 p-6 shadow-sm backdrop-blur-md transition-all hover:-translate-y-1 hover:shadow-md"
+                  className="rounded-2xl border border-gray-100 bg-white/75 p-6 shadow-sm backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
                 >
                   <div className="inline-flex size-11 items-center justify-center rounded-xl bg-brand-100 text-brand-600">
                     <Icon className="size-5" aria-hidden="true" />
@@ -195,7 +207,7 @@ export default async function HomePage() {
       </section>
 
       {/* Featured Products & Solutions Section (Mục V) */}
-      <section className="container mx-auto px-4 py-16 sm:px-6 lg:px-8">
+      {homepageProjects.length > 0 && <section className="container mx-auto px-4 py-16 sm:px-6 lg:px-8">
         <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
           <div>
             <span className="eyebrow mb-3">
@@ -208,17 +220,17 @@ export default async function HomePage() {
             </p>
           </div>
           <Link href="/portfolio" className="btn-ghost group">
-            <span>Xem toàn bộ 10 giải pháp</span>
+            <span>Xem toàn bộ {projects.length} giải pháp</span>
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
           </Link>
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {featuredProjects.map((project, idx) => (
+          {homepageProjects.map((project, idx) => (
             <ProjectCard key={project.id} project={project} priority={idx === 0} />
           ))}
         </div>
-      </section>
+      </section>}
 
       {/* Quy trình phát triển và triển khai 7 giai đoạn (Mục IX) */}
       <section className="container mx-auto px-4 py-16 sm:px-6 lg:px-8">
@@ -237,7 +249,7 @@ export default async function HomePage() {
           {WORKFLOW_STEPS.map((item) => (
             <div
               key={item.step}
-              className="flex flex-col justify-between rounded-2xl border border-white/60 bg-white/70 p-6 shadow-glass backdrop-blur-xl transition hover:-translate-y-1 hover:bg-white/90"
+              className="flex flex-col justify-between rounded-2xl border border-white/60 bg-white/70 p-6 shadow-glass backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:bg-white/90"
             >
               <div>
                 <div className="flex items-center justify-between">
@@ -263,15 +275,8 @@ export default async function HomePage() {
       {/* CTA Section */}
       <section className="container mx-auto px-4 pt-10 sm:px-6 lg:px-8">
         <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-ink-950 via-ink-900 to-brand-950 px-6 py-14 text-center text-white shadow-2xl sm:px-12 sm:py-16">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-20 -top-20 size-80 rounded-full bg-brand-500/20 blur-3xl"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -left-20 -bottom-20 size-80 rounded-full bg-teal-500/20 blur-3xl"
-          />
-
+          <div className="pointer-events-none absolute -right-16 -top-24 size-64 rounded-full bg-brand-500/20 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-20 -left-12 size-64 rounded-full bg-teal-500/20 blur-3xl" />
           <div className="relative mx-auto max-w-2xl">
             <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
               Đồng hành chuyển đổi số cùng MEGATECH AI

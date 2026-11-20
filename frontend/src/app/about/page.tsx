@@ -5,7 +5,6 @@ import {
   Award,
   BookOpen,
   BrainCircuit,
-  Building2,
   CheckCircle2,
   Compass,
   FileCheck2,
@@ -23,27 +22,8 @@ import {
 export const metadata: Metadata = {
   title: "Hồ sơ năng lực & Về chúng tôi",
   description:
-    "Hồ sơ năng lực Công ty TNHH Công nghệ Mekong Green AI (MEGATECH AI) — Mã số doanh nghiệp 1602238040, trụ sở tại 183 Hà Huy Tập, phường Long Xuyên, tỉnh An Giang.",
+    "Hồ sơ năng lực Công ty TNHH Công nghệ Mekong Green AI (MEGATECH AI).",
 };
-
-const COMPANY_LEGAL_INFO = [
-  { label: "Tên tiếng Việt", value: "CÔNG TY TNHH CÔNG NGHỆ MEKONG GREEN AI" },
-  { label: "Tên tiếng Anh", value: "MEKONG GREEN AI TECHNOLOGY COMPANY LIMITED" },
-  { label: "Tên viết tắt", value: "MEGATECH AI" },
-  { label: "Loại hình doanh nghiệp", value: "Công ty trách nhiệm hữu hạn hai thành viên trở lên" },
-  { label: "Mã số doanh nghiệp", value: "1602238040" },
-  { label: "Đăng ký lần đầu", value: "28/10/2026" },
-  { label: "Vốn điều lệ", value: "1.000.000.000 đồng (Một tỷ đồng)" },
-  { label: "Số thành viên góp vốn", value: "06 thành viên" },
-  { label: "Trụ sở chính", value: "183 Hà Huy Tập, phường Long Xuyên, tỉnh An Giang, Việt Nam" },
-  { label: "Đại diện theo pháp luật", value: "Bà Nguyễn Thị Ngọc Bích – Giám đốc" },
-  { label: "Chủ tịch Hội đồng thành viên", value: "Ông Đoàn Quân Bảo (theo Điều lệ công ty)" },
-  { label: "Cơ quan cấp đăng ký", value: "Phòng Doanh nghiệp – Hợp tác đầu tư, Sở Tài chính tỉnh An Giang" },
-  { label: "Cơ quan quản lý thuế", value: "Thuế cơ sở 7 tỉnh An Giang" },
-  { label: "Điện thoại liên hệ", value: "0367.533.230 / 0858.300.789" },
-  { label: "Website", value: "www.megatechaiag.com" },
-  { label: "Ngành nghề chính", value: "Mã 6211 — Lập trình máy tính (cùng danh mục 33 ngành nghề đăng ký)" },
-];
 
 const CORE_VALUES = [
   {
@@ -186,41 +166,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* II. Thông tin pháp lý doanh nghiệp */}
-      <section className="container mx-auto mt-16 px-4 sm:px-6 lg:px-8">
-        <div className="overflow-hidden rounded-3xl border border-white/60 bg-white/75 p-6 shadow-glass backdrop-blur-xl sm:p-10">
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <span className="eyebrow mb-2">
-                <Building2 className="size-3.5 text-brand-500" aria-hidden="true" />
-                Mục II — Thông tin doanh nghiệp
-              </span>
-              <h2 className="text-2xl font-bold text-ink-950 sm:text-3xl">
-                Hồ sơ pháp lý & Đăng ký doanh nghiệp
-              </h2>
-            </div>
-            <div className="inline-flex items-center gap-2 self-start rounded-2xl border border-brand-200 bg-brand-50/80 px-4 py-2 text-xs font-bold text-brand-800">
-              <FileCheck2 className="size-4 text-brand-600" aria-hidden="true" />
-              <span>Mã số DN: 1602238040</span>
-            </div>
-          </div>
-
-          <div className="mt-8 grid grid-cols-1 gap-3 md:grid-cols-2">
-            {COMPANY_LEGAL_INFO.map((item) => (
-              <div
-                key={item.label}
-                className="flex flex-col justify-between rounded-2xl border border-gray-100 bg-white/85 px-5 py-3.5 shadow-sm sm:flex-row sm:items-center sm:gap-4"
-              >
-                <span className="text-xs font-semibold text-ink-500">{item.label}</span>
-                <span className="mt-1 text-xs font-bold text-ink-950 sm:mt-0 sm:text-right sm:text-sm">
-                  {item.value}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* III. Tầm nhìn, Sứ mệnh & Định hướng phát triển */}
       <section className="container mx-auto mt-20 px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
@@ -278,7 +223,7 @@ export default function AboutPage() {
             return (
               <div
                 key={val.title}
-                className="group rounded-3xl border border-white/60 bg-white/75 p-6 shadow-glass backdrop-blur-xl transition-all duration-300 hover:-translate-y-1.5 hover:bg-white/95 hover:shadow-xl"
+                className="group rounded-3xl border border-white/60 bg-white/70 p-6 shadow-glass backdrop-blur-md transition-all duration-300 hover:-translate-y-1.5 hover:bg-white/95 hover:shadow-xl"
               >
                 <div className="inline-flex size-11 items-center justify-center rounded-2xl bg-brand-100/80 text-brand-600 transition-colors group-hover:bg-brand-600 group-hover:text-white">
                   <Icon className="size-5" aria-hidden="true" />
@@ -310,7 +255,7 @@ export default function AboutPage() {
           {COUNCIL_MEMBERS.map((member) => (
             <article
               key={member.name}
-              className="flex flex-col justify-between rounded-3xl border border-white/60 bg-white/75 p-6 shadow-glass backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+              className="flex flex-col justify-between rounded-3xl border border-white/60 bg-white/70 p-6 shadow-glass backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
@@ -424,7 +369,7 @@ export default function AboutPage() {
           {COOPERATION_MODES.map((mode, idx) => (
             <div
               key={mode.title}
-              className="rounded-2xl border border-white/60 bg-white/75 p-5 shadow-glass backdrop-blur-xl"
+              className="rounded-2xl border border-white/60 bg-white/75 p-5 shadow-glass backdrop-blur-md"
             >
               <span className="inline-flex size-7 items-center justify-center rounded-lg bg-brand-100 text-xs font-extrabold text-brand-700">
                 {idx + 1}
@@ -439,12 +384,9 @@ export default function AboutPage() {
       {/* CTA Banner */}
       <section className="container mx-auto mt-20 px-4 sm:px-6 lg:px-8">
         <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-ink-950 via-ink-900 to-brand-950 px-6 py-14 text-center text-white shadow-2xl sm:px-12 sm:py-16">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-20 -top-20 size-80 rounded-full bg-brand-500/20 blur-3xl"
-          />
+          <div className="pointer-events-none absolute -right-16 -top-24 size-64 rounded-full bg-brand-500/20 blur-3xl" />
           <div className="relative mx-auto max-w-2xl">
-            <div className="mx-auto mb-4 inline-flex size-12 items-center justify-center rounded-2xl bg-white/10 text-brand-300 backdrop-blur-md">
+            <div className="mx-auto mb-4 inline-flex size-12 items-center justify-center rounded-2xl bg-white/10 text-brand-300 backdrop-blur-sm">
               <BrainCircuit className="size-6" aria-hidden="true" />
             </div>
             <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
@@ -462,7 +404,7 @@ export default function AboutPage() {
                 href="/portfolio"
                 className="btn inline-flex items-center justify-center rounded-full border border-white/20 bg-white/10 px-8 py-3.5 text-base font-semibold text-white backdrop-blur-md transition hover:bg-white/20"
               >
-                Xem 10 sản phẩm & giải pháp MGA
+                Xem sản phẩm & giải pháp MGA
               </Link>
             </div>
           </div>

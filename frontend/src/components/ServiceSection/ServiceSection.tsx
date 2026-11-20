@@ -1,38 +1,33 @@
 "use client";
 
 import React, { useEffect, useState, useCallback } from "react";
-import { motion, type Variants } from "framer-motion";
+import { motion } from "framer-motion";
 import { Sparkles, AlertCircle, RefreshCw } from "lucide-react";
 import type { IService } from "@/types/service.types";
 import { serviceApi } from "@/services/api/serviceApi";
 import { getErrorMessage } from "@/services/api/httpClient";
 import { ServiceCard } from "../ServiceCard/ServiceCard";
 
-const containerVariants: Variants = {
+const containerVariants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    transition: {
-      staggerChildren: 0.1,
-    },
+    transition: { staggerChildren: 0.12 },
   },
 };
 
-const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 20 },
+const itemVariants = {
+  hidden: { opacity: 0, y: 24 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: {
-      duration: 0.5,
-      ease: [0.25, 0.1, 0.25, 1],
-    },
+    transition: { duration: 0.5, ease: "easeOut" as const },
   },
 };
 
 function ServiceSkeleton() {
   return (
-    <div className="flex flex-col justify-between rounded-2xl border border-gray-100 bg-white/40 p-6 shadow-sm backdrop-blur-md">
+    <div className="flex flex-col justify-between rounded-2xl border border-gray-100 bg-white/40 p-6 shadow-sm ">
       <div>
         <div className="skeleton mb-5 size-12 rounded-xl" />
         <div className="skeleton mb-3 h-6 w-3/4 rounded-md" />
@@ -103,7 +98,7 @@ export function ServiceSection() {
             ))}
           </div>
         ) : error ? (
-          <div className="mx-auto max-w-md rounded-2xl border border-red-100 bg-red-50/70 p-6 text-center backdrop-blur-md">
+          <div className="mx-auto max-w-md rounded-2xl border border-red-100 bg-red-50/70 p-6 text-center ">
             <AlertCircle className="mx-auto size-10 text-red-500" aria-hidden="true" />
             <p className="mt-3 text-sm font-medium text-red-800">{error}</p>
             <button
@@ -117,10 +112,10 @@ export function ServiceSection() {
           </div>
         ) : (
           <motion.div
-            className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
             variants={containerVariants}
             initial="hidden"
             animate="visible"
+            className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
           >
             {services.map((service) => (
               <motion.div key={service.id} variants={itemVariants}>

@@ -39,13 +39,9 @@ export function ServiceCard({ service, className }: ServiceCardProps) {
         className
       )}
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-12 -top-12 size-36 rounded-full bg-brand-400/10 blur-2xl transition-all duration-500 group-hover:scale-150 group-hover:bg-brand-500/15"
-      />
-
+      <div className="pointer-events-none absolute -right-12 -top-12 size-36 rounded-full bg-brand-100/70 opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100" />
       <div>
-        <div className="mb-5 inline-flex size-12 items-center justify-center rounded-xl bg-gradient-to-br from-brand-50 to-brand-100 text-brand-600 ring-1 ring-brand-200/60 transition-transform duration-300 group-hover:scale-110 group-hover:bg-brand-600 group-hover:text-white group-hover:shadow-md">
+        <div className="mb-5 inline-flex size-12 items-center justify-center rounded-xl bg-gradient-to-br from-brand-50 to-brand-100 text-brand-700 ring-1 ring-brand-100 transition-all duration-300 group-hover:scale-110 group-hover:bg-brand-600 group-hover:text-white group-hover:shadow-md">
           <IconComponent className="size-6" aria-hidden="true" />
         </div>
 
@@ -60,7 +56,7 @@ export function ServiceCard({ service, className }: ServiceCardProps) {
 
       <Link
         href={`/contact?service=${encodeURIComponent(service.title)}`}
-        className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-brand-600 opacity-80 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100 focus:outline-none focus-visible:underline"
+        className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-brand-700 opacity-80 transition-all duration-300 group-hover:translate-x-1 group-hover:text-brand-900 group-hover:opacity-100 focus:outline-none focus-visible:underline"
       >
         <span>Tìm hiểu thêm</span>
         <span aria-hidden="true">&rarr;</span>
