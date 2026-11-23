@@ -25,7 +25,7 @@ type ContactSummary = {
   id: number;
   customer_name: string;
   requirements: string;
-  status: "NEW" | "IN_PROGRESS" | "CONTACTED" | "CLOSED";
+  status: "UNCONTACTED" | "NEW" | "IN_PROGRESS" | "CONTACTED" | "CLOSED";
   created_at: string;
 };
 type Counts = { contacts: number; newContacts: number; products: number; services: number; drafts: number };
@@ -41,13 +41,15 @@ const PERIOD_OPTIONS: { value: StatsPeriod; label: string }[] = [
 ];
 
 const STATUS_LABELS: Record<ContactSummary["status"], string> = {
+  UNCONTACTED: "Chưa liên hệ",
   NEW: "Cần liên hệ",
   IN_PROGRESS: "Đang tư vấn",
   CONTACTED: "Chờ khách phản hồi",
   CLOSED: "Đã kết thúc",
 };
-const STATUS_ORDER: ContactSummary["status"][] = ["NEW", "IN_PROGRESS", "CONTACTED", "CLOSED"];
+const STATUS_ORDER: ContactSummary["status"][] = ["UNCONTACTED", "NEW", "IN_PROGRESS", "CONTACTED", "CLOSED"];
 const STATUS_BAR_COLORS: Record<ContactSummary["status"], string> = {
+  UNCONTACTED: "bg-orange-600",
   NEW: "bg-amber-500",
   IN_PROGRESS: "bg-brand-600",
   CONTACTED: "bg-emerald-500",
@@ -259,7 +261,7 @@ function StatusDistributionChart({ contacts, loading }: { contacts: ContactSumma
         </div>
       )}
 
-      <p className="mt-5 border-t border-ink-200 pt-3 text-sm leading-relaxed text-ink-600">Các bước: Cần liên hệ → Đang tư vấn → Chờ khách phản hồi → Đã kết thúc.</p>
+      <p className="mt-5 border-t border-ink-200 pt-3 text-sm leading-relaxed text-ink-600">Các bước: Chưa liên hệ → Cần liên hệ → Đang tư vấn → Chờ khách phản hồi → Đã kết thúc.</p>
     </section>
   );
 }
@@ -317,7 +319,7 @@ export function AdminDashboard() {
       setContacts(contactRecords);
       setCounts({
         contacts: contactRecords.length,
-        newContacts: contactRecords.filter((contact) => contact.status === "NEW").length,
+        newContacts: contactRecords.filter((contact) => contact.status === "UNCONTACTED").length,
         products: projects.length,
         services: services.length,
         drafts: projects.filter((project) => !project.published).length + services.filter((service) => !service.published).length,
@@ -330,6 +332,8 @@ export function AdminDashboard() {
     }
   }, [authorization, signOut]);
 
+  // Fetch protected dashboard data when this page becomes active.
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { void loadDashboard(); }, [loadDashboard]);
 
   const analytics = useMemo(() => {
@@ -362,7 +366,7 @@ export function AdminDashboard() {
   }, [contacts, period, range]);
 
   const cards = [
-    { label: "Yêu cầu tư vấn", value: counts?.contacts, note: `${counts?.newContacts ?? 0} yêu cầu mới`, href: "/admin/contacts", icon: Inbox, color: "bg-amber-100 text-amber-700" },
+    { label: "Yêu cầu tư vấn", value: counts?.contacts, note: `${counts?.newContacts ?? 0} yêu cầu chưa liên hệ`, href: "/admin/contacts", icon: Inbox, color: "bg-orange-100 text-orange-800" },
     { label: "Sản phẩm & Case study", value: counts?.products, note: `${counts?.drafts ?? 0} nội dung đang ẩn`, href: "/admin/products", icon: BriefcaseBusiness, color: "bg-brand-100 text-brand-700" },
     { label: "Dịch vụ", value: counts?.services, note: "Danh mục dịch vụ công ty", href: "/admin/services", icon: Boxes, color: "bg-sky-100 text-sky-700" },
   ];
@@ -454,8 +458,8 @@ export function AdminDashboard() {
                 {latestContacts.map((contact) => (
                   <div key={contact.id}>
                     <Link href="/admin/contacts" className="flex items-center gap-3 rounded-xl px-2 py-3.5 transition hover:bg-ink-50">
-                      <span className={cn("grid size-9 shrink-0 place-items-center rounded-xl", contact.status === "NEW" ? "bg-amber-100 text-amber-700" : contact.status === "CONTACTED" ? "bg-emerald-100 text-emerald-700" : contact.status === "CLOSED" ? "bg-gray-100 text-gray-600" : "bg-brand-100 text-brand-700")}>
-                        {contact.status === "NEW" ? <CircleDot className="size-4" aria-hidden="true" /> : contact.status === "CLOSED" ? <CheckCircle2 className="size-4" aria-hidden="true" /> : <Clock3 className="size-4" aria-hidden="true" />}
+                      <span className={cn("grid size-9 shrink-0 place-items-center rounded-xl", contact.status === "UNCONTACTED" ? "bg-orange-100 text-orange-800" : contact.status === "NEW" ? "bg-amber-100 text-amber-700" : contact.status === "CONTACTED" ? "bg-emerald-100 text-emerald-700" : contact.status === "CLOSED" ? "bg-gray-100 text-gray-600" : "bg-brand-100 text-brand-700")}>
+                        {contact.status === "UNCONTACTED" ? <Inbox className="size-4" aria-hidden="true" /> : contact.status === "NEW" ? <CircleDot className="size-4" aria-hidden="true" /> : contact.status === "CLOSED" ? <CheckCircle2 className="size-4" aria-hidden="true" /> : <Clock3 className="size-4" aria-hidden="true" />}
                       </span>
                       <span className="min-w-0 flex-1"><span className="block truncate text-base font-semibold text-ink-900">{contact.customer_name}</span><span className="mt-0.5 block truncate text-sm text-ink-600">{contact.requirements}</span></span>
                       <span className="hidden shrink-0 text-right sm:block"><span className="block text-sm font-semibold text-ink-700">{STATUS_LABELS[contact.status]}</span><span className="mt-0.5 block text-sm text-ink-600">{formatDate(contact.created_at)}</span></span>

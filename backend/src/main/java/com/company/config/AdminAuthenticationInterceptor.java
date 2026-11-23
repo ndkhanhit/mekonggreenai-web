@@ -2,29 +2,27 @@ package com.company.config;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import org.springframework.beans.factory.annotation.Value;
+import com.company.service.AdminAuthService;
+import com.company.entity.AdminRole;
+import com.company.security.AdminPrincipal;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.HandlerInterceptor;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
-import java.util.Base64;
 
-/** Protects admin APIs with credentials supplied through server environment variables. */
+/** Protects admin APIs with database-backed sessions issued after a successful login. */
 @Component
 public class AdminAuthenticationInterceptor implements HandlerInterceptor {
 
-    private final String configuredUsername;
-    private final String configuredPassword;
+    public static final String AUTHENTICATED_USERNAME_ATTRIBUTE = "authenticatedAdminUsername";
+    public static final String AUTHENTICATED_ADMIN_ATTRIBUTE = "authenticatedAdminPrincipal";
 
-    public AdminAuthenticationInterceptor(
-            @Value("${app.admin.username:}") String configuredUsername,
-            @Value("${app.admin.password:}") String configuredPassword
-    ) {
-        this.configuredUsername = configuredUsername;
-        this.configuredPassword = configuredPassword;
+    private final AdminAuthService adminAuthService;
+
+    public AdminAuthenticationInterceptor(AdminAuthService adminAuthService) {
+        this.adminAuthService = adminAuthService;
     }
 
     @Override
@@ -37,39 +35,28 @@ public class AdminAuthenticationInterceptor implements HandlerInterceptor {
         response.setHeader("Cache-Control", "no-store, max-age=0");
         response.setHeader("Pragma", "no-cache");
 
-        if (configuredUsername.isBlank() || configuredPassword.isBlank()) {
-            return reject(response, HttpStatus.SERVICE_UNAVAILABLE,
-                    "Chưa cấu hình tài khoản quản trị trên backend.");
-        }
-
-        if (isAuthorized(request.getHeader("Authorization"))) {
+        AdminPrincipal principal = adminAuthService.authenticatedPrincipal(request.getHeader("Authorization"));
+        if (principal != null) {
+            request.setAttribute(AUTHENTICATED_ADMIN_ATTRIBUTE, principal);
+            request.setAttribute(AUTHENTICATED_USERNAME_ATTRIBUTE, principal.username());
+            if (principal.role() == AdminRole.EMPLOYEE && !isEmployeeAllowed(request)) {
+                return reject(response, HttpStatus.FORBIDDEN, "Tài khoản nhân viên chỉ được xem và cập nhật yêu cầu được phân công.");
+            }
             return true;
         }
 
-        return reject(response, HttpStatus.UNAUTHORIZED, "Thông tin đăng nhập quản trị không đúng.");
+        return reject(response, HttpStatus.UNAUTHORIZED, "Phiên đăng nhập đã hết hạn hoặc tài khoản đã bị vô hiệu hóa.");
     }
 
-    private boolean isAuthorized(String authorization) {
-        if (authorization == null || !authorization.regionMatches(true, 0, "Basic ", 0, 6)) {
-            return false;
-        }
-
-        try {
-            byte[] decoded = Base64.getDecoder().decode(authorization.substring(6).trim());
-            String credentials = new String(decoded, StandardCharsets.UTF_8);
-            int separator = credentials.indexOf(':');
-            if (separator < 0) return false;
-
-            byte[] username = credentials.substring(0, separator).getBytes(StandardCharsets.UTF_8);
-            byte[] password = credentials.substring(separator + 1).getBytes(StandardCharsets.UTF_8);
-            boolean usernameMatches = MessageDigest.isEqual(
-                    configuredUsername.getBytes(StandardCharsets.UTF_8), username);
-            boolean passwordMatches = MessageDigest.isEqual(
-                    configuredPassword.getBytes(StandardCharsets.UTF_8), password);
-            return usernameMatches & passwordMatches;
-        } catch (IllegalArgumentException ex) {
-            return false;
-        }
+    private static boolean isEmployeeAllowed(HttpServletRequest request) {
+        String path = request.getRequestURI();
+        String method = request.getMethod();
+        if ("POST".equalsIgnoreCase(method) && "/api/v1/admin/auth/logout".equals(path)) return true;
+        if ("GET".equalsIgnoreCase(method) && "/api/v1/admin/contacts".equals(path)) return true;
+        return path.matches("/api/v1/admin/contacts/[0-9]+/(status|notes)")
+                && (("PATCH".equalsIgnoreCase(method) && path.endsWith("/status"))
+                || ("GET".equalsIgnoreCase(method) && path.endsWith("/notes"))
+                || ("POST".equalsIgnoreCase(method) && path.endsWith("/notes")));
     }
 
     private static boolean reject(HttpServletResponse response, HttpStatus status, String message) throws IOException {

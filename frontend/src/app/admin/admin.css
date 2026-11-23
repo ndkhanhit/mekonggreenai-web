@@ -1,19 +1,41 @@
 /* Admin-only motion and neutral surfaces. Public pages retain the original global styles. */
 .admin-root {
-  --shadow-glass: 0 1px 0 0 rgb(255 255 255 / 0.8) inset, 0 8px 24px -14px rgb(15 23 42 / 0.16);
-  background-color: #f8fafc;
+  --color-ink-400: #66766f;
+  --color-ink-500: #53635d;
+  --color-ink-600: #43534c;
+  --color-ink-700: #34443d;
+  --color-ink-800: #27372f;
+  --color-ink-900: #1b2a23;
+  --color-ink-950: #111a15;
+  --admin-border: #d8e3df;
+  --admin-muted: #52635e;
+  --shadow-glass: 0 1px 0 rgb(255 255 255 / 0.9) inset, 0 12px 28px -20px rgb(15 63 48 / 0.3);
+  min-height: 100vh;
+  background-color: #f2f6f4;
+  color: #17251f;
 }
 .admin-root .glass {
-  border-color: rgb(226 232 240 / 0.8);
-  background-color: rgb(255 255 255 / 0.94);
+  border-color: var(--admin-border);
+  background-color: #fff;
   backdrop-filter: none;
   box-shadow: var(--shadow-glass);
 }
 .admin-root .eyebrow {
+  border-color: #b8d9cc;
+  background-color: #e9f5ef;
+  color: #175b45;
   backdrop-filter: none;
 }
+.admin-root input,
+.admin-root select,
+.admin-root textarea {
+  color: #17251f;
+}
+.admin-root :focus-visible {
+  outline-color: #176b50;
+}
 .admin-root .skeleton {
-  background: rgb(226 232 240 / 0.65);
+  background: #e4ebe8;
   animation: none;
 }
 .admin-root .btn-primary {
@@ -32,6 +54,33 @@
 }
 .admin-root .enter-up {
   animation: admin-enter-up 260ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+.admin-root button:not(:disabled) {
+  -webkit-tap-highlight-color: transparent;
+}
+.admin-root button:not(:disabled):active {
+  transform: translateY(1px);
+}
+@media (max-width: 640px) {
+  .admin-root input:not([type="checkbox"]),
+  .admin-root select,
+  .admin-root textarea {
+    font-size: 16px;
+  }
+  .admin-root input:not([type="checkbox"]),
+  .admin-root select {
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .admin-root *,
+  .admin-root *::before,
+  .admin-root *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 @keyframes admin-enter-fade {
   from { opacity: 0; }

@@ -165,7 +165,7 @@ Navigate to the `backend/` directory:
 cd backend
 ```
 
-Configure the account used to access the admin workspace, then run the Spring Boot application. In PowerShell, set both values in the same terminal before starting the backend:
+On the first start with an empty database, set an initial admin account in the same terminal before starting the backend:
 
 ```powershell
 $env:SERVER_ADDRESS = "127.0.0.1"
@@ -174,9 +174,9 @@ $env:ADMIN_PASSWORD = "change-this-to-a-strong-password"
 mvn spring-boot:run
 ```
 
-Use your own strong password. The admin API stays unavailable until both credential variables are set. Binding to `127.0.0.1` keeps this local demo on the same computer; a deployed site must use HTTPS and secure deployment secrets. Keep this terminal open while the backend is running.
+Use your own strong password. The backend stores this initial account in PostgreSQL and hashes its password. After that first account has been created, the account remains available after restarts; `ADMIN_USERNAME` and `ADMIN_PASSWORD` can be omitted on later starts. These variables do not overwrite an existing account. Binding to `127.0.0.1` keeps this local demo on the same computer; a deployed site must use HTTPS and secure deployment secrets. Keep this terminal open while the backend is running.
 
-For repeated local demos, run `backend/run-local-demo.ps1`. It reads the ignored local file `backend/.env.local`, starts PostgreSQL and Redis, then launches the backend with the same admin credentials each time.
+For repeated local demos, run `backend/run-local-demo.ps1`. It starts PostgreSQL and Redis, reads optional one-time bootstrap credentials from the ignored local file `backend/.env.local`, then launches the backend. Once accounts exist in the database, the script can start without admin credentials.
 
 The backend server will automatically run Flyway migrations and start listening on:
 👉 **`http://localhost:8095`**
@@ -206,7 +206,11 @@ npm run dev
 Open your browser at:
 👉 **`http://localhost:3000`**
 
-Open **`http://localhost:3000/admin`** to manage consultation requests, services, products, and public case study content. The admin API verifies the configured credentials on every request. New products and services can be saved as drafts or published. Product images can be selected from the computer; JPG, PNG, WebP, and GIF files up to 8 MB are stored by the backend and shown on the public portfolio.
+Open **`http://localhost:3000/admin`** to manage consultation requests, services, products, public case study content, and accounts. In **`/admin/accounts`**, choose **Nhân viên** or **Quản trị viên** when creating an account. Employee passwords are hashed before storage. Admin sessions expire after 30 days, and disabling an account revokes its existing sessions.
+
+New website inquiries appear unassigned. An admin manually selects an active employee in the inquiry details to assign the work; assignment is not automatic. Employees sign in with their own account and are sent to **`/admin/contacts`**, where they can see only inquiries assigned to them, update status, and keep private internal notes. Disabling an employee revokes their sessions and returns their assigned inquiries to the unassigned queue. There is no automatic email notification for assignments.
+
+New products and services can be saved as drafts or published. Product images can be selected from the computer; JPG, PNG, WebP, and GIF files up to 8 MB are stored by the backend and shown on the public portfolio.
 
 Uploaded images are stored in `backend/uploads` by default. On a deployed backend, set `APP_UPLOAD_DIR` to a writable persistent volume so image files remain available after the service restarts or is redeployed.
 
@@ -222,11 +226,19 @@ Base URL: `http://localhost:8095/api/v1`
 | `GET` | `/projects` | Retrieve all portfolio projects with details |
 | `GET` | `/projects/{id}` | Get detailed case study for a specific project |
 | `POST` | `/contacts` | Submit a customer consultation inquiry |
-| `GET` | `/admin/contacts` | List inquiries (admin credentials required) |
-| `PATCH` | `/admin/contacts/{id}/status` | Update an inquiry status (admin credentials required) |
-| `GET`, `POST`, `PUT`, `DELETE` | `/admin/projects` | Manage products, publication, featured items, and case study sections (admin credentials required) |
-| `GET`, `POST`, `PUT`, `DELETE` | `/admin/services` | Manage public service content (admin credentials required) |
-| `POST` | `/admin/uploads` | Upload a portfolio image (multipart field `file`, admin credentials required) |
+| `POST` | `/admin/auth/login` | Log in and start a persistent admin session |
+| `POST` | `/admin/auth/logout` | End the current admin session (session required) |
+| `GET`, `POST` | `/admin/accounts` | List and create admin accounts (session required) |
+| `GET` | `/admin/accounts/employees` | List active employees for assignment (admin session required) |
+| `PATCH` | `/admin/accounts/{id}/enabled` | Enable or disable an admin account (session required) |
+| `DELETE` | `/admin/accounts/{id}` | Remove an admin account (session required) |
+| `GET` | `/admin/contacts` | List all inquiries for admins, or assigned inquiries for employees (session required) |
+| `PATCH` | `/admin/contacts/{id}/assignee` | Assign an inquiry to an active employee or clear the assignment (admin session required) |
+| `PATCH` | `/admin/contacts/{id}/status` | Update an inquiry status (admin or assigned employee session required) |
+| `GET`, `POST` | `/admin/contacts/{id}/notes` | Read or add private internal notes (admin or assigned employee session required) |
+| `GET`, `POST`, `PUT`, `DELETE` | `/admin/projects` | Manage products, publication, featured items, and case study sections (admin session required) |
+| `GET`, `POST`, `PUT`, `DELETE` | `/admin/services` | Manage public service content (admin session required) |
+| `POST` | `/admin/uploads` | Upload a portfolio image (multipart field `file`, admin session required) |
 | `GET` | `/uploads/{filename}` | Serve a previously uploaded public image |
 
 ### Example Contact Request:
@@ -254,6 +266,8 @@ Database evolution is managed via **Flyway**:
 - `V5__Seed_sample_data.sql`: Seeds sample software services and product profiles.
 - `V6__Update_megatech_ai_profile_data.sql`: Loads the current MEGATECH AI service and product catalog.
 - `V7__Add_admin_content_management.sql`: Adds draft/publication, featured display, category, and case study fields for admin-managed content.
+- `V8__Create_persistent_admin_accounts.sql`: Adds persistent admin accounts and revocable login sessions.
+- `V9__Add_employee_inquiry_assignment_and_notes.sql`: Adds account roles, manual inquiry assignment, and persistent private notes.
 
 ---
 
@@ -269,8 +283,8 @@ Database evolution is managed via **Flyway**:
 | `DB_NAME` | `company_db` | Database name |
 | `DB_USERNAME` | `company` | Database user |
 | `DB_PASSWORD` | `company_secret` | Database password |
-| `ADMIN_USERNAME` | *(required)* | Username for the admin workspace |
-| `ADMIN_PASSWORD` | *(required)* | Password for the admin workspace |
+| `ADMIN_USERNAME` | *(empty)* | Initial admin username; used only when the database has no admin account |
+| `ADMIN_PASSWORD` | *(empty)* | Initial admin password; used only when the database has no admin account |
 | `APP_UPLOAD_DIR` | `./uploads` | Directory for uploaded portfolio images; use a persistent volume in deployment |
 | `REDIS_HOST` | `localhost` | Redis host |
 | `REDIS_PORT` | `6392` | Redis port |

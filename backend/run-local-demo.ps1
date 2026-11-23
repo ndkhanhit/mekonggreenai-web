@@ -1,34 +1,38 @@
 $ErrorActionPreference = "Stop"
 
 $envFilePath = Join-Path $PSScriptRoot ".env.local"
-if (-not (Test-Path -LiteralPath $envFilePath)) {
-    throw "Không tìm thấy backend/.env.local để đọc tài khoản demo."
-}
-
 $settings = @{}
-foreach ($line in Get-Content -LiteralPath $envFilePath) {
-    $trimmedLine = $line.Trim()
-    if (-not $trimmedLine -or $trimmedLine.StartsWith("#")) {
-        continue
-    }
+if (Test-Path -LiteralPath $envFilePath) {
+    foreach ($line in Get-Content -LiteralPath $envFilePath) {
+        $trimmedLine = $line.Trim()
+        if (-not $trimmedLine -or $trimmedLine.StartsWith("#")) {
+            continue
+        }
 
-    $separatorIndex = $trimmedLine.IndexOf("=")
-    if ($separatorIndex -le 0) {
-        throw "Dòng cấu hình không đúng định dạng trong backend/.env.local."
-    }
+        $separatorIndex = $trimmedLine.IndexOf("=")
+        if ($separatorIndex -le 0) {
+            throw "Dòng cấu hình không đúng định dạng trong backend/.env.local."
+        }
 
-    $key = $trimmedLine.Substring(0, $separatorIndex).Trim()
-    $value = $trimmedLine.Substring($separatorIndex + 1).Trim()
-    $settings[$key] = $value
+        $key = $trimmedLine.Substring(0, $separatorIndex).Trim()
+        $value = $trimmedLine.Substring($separatorIndex + 1).Trim()
+        $settings[$key] = $value
+    }
 }
 
-if (-not $settings["ADMIN_USERNAME"] -or -not $settings["ADMIN_PASSWORD"]) {
-    throw "backend/.env.local cần có ADMIN_USERNAME và ADMIN_PASSWORD."
+$adminUsername = if ($settings.ContainsKey("ADMIN_USERNAME")) { $settings["ADMIN_USERNAME"] } else { $env:ADMIN_USERNAME }
+$adminPassword = if ($settings.ContainsKey("ADMIN_PASSWORD")) { $settings["ADMIN_PASSWORD"] } else { $env:ADMIN_PASSWORD }
+if ([bool]$adminUsername -ne [bool]$adminPassword) {
+    throw "Cần khai báo đồng thời ADMIN_USERNAME và ADMIN_PASSWORD để tạo tài khoản admin đầu tiên."
 }
 
-$env:ADMIN_USERNAME = $settings["ADMIN_USERNAME"]
-$env:ADMIN_PASSWORD = $settings["ADMIN_PASSWORD"]
-$env:SERVER_ADDRESS = if ($settings["SERVER_ADDRESS"]) { $settings["SERVER_ADDRESS"] } else { "127.0.0.1" }
+if ($adminUsername -and $adminPassword) {
+    $env:ADMIN_USERNAME = $adminUsername
+    $env:ADMIN_PASSWORD = $adminPassword
+} else {
+    Write-Host "Không có thông tin khởi tạo admin; backend sẽ dùng tài khoản đã lưu trong database."
+}
+$env:SERVER_ADDRESS = if ($settings["SERVER_ADDRESS"]) { $settings["SERVER_ADDRESS"] } elseif ($env:SERVER_ADDRESS) { $env:SERVER_ADDRESS } else { "127.0.0.1" }
 
 $repoRootPath = Split-Path -Parent $PSScriptRoot
 $composeFilePath = Join-Path $repoRootPath "docker-compose.yml"

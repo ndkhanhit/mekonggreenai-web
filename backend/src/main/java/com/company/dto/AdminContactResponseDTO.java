@@ -4,6 +4,7 @@ import com.company.entity.Contact;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.time.OffsetDateTime;
+import java.time.LocalDate;
 
 /** Chỉ trả thông tin yêu cầu cho các API quản trị đã xác thực. */
 public record AdminContactResponseDTO(
@@ -13,7 +14,10 @@ public record AdminContactResponseDTO(
         String phone,
         String requirements,
         String status,
-        @JsonProperty("created_at") OffsetDateTime createdAt
+        @JsonProperty("created_at") OffsetDateTime createdAt,
+        @JsonProperty("assigned_to_account_id") Long assignedToAccountId,
+        @JsonProperty("assigned_to_username") String assignedToUsername,
+        @JsonProperty("work_date") LocalDate workDate
 ) {
     public static AdminContactResponseDTO from(Contact contact) {
         return new AdminContactResponseDTO(
@@ -23,7 +27,10 @@ public record AdminContactResponseDTO(
                 contact.getPhone(),
                 contact.getRequirements(),
                 contact.getStatus().name(),
-                contact.getCreatedAt()
+                contact.getCreatedAt(),
+                contact.getAssignedTo() == null ? null : contact.getAssignedTo().getId(),
+                contact.getAssignedTo() == null ? null : contact.getAssignedTo().getUsername(),
+                contact.getWorkDate()
         );
     }
 }
