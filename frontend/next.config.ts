@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-const apiBaseUrl = new URL(process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8095");
+const apiBaseUrl = new URL(process.env.NEXT_PUBLIC_API_BASE_URL?.trim() || "http://127.0.0.1:8095");
 
 const nextConfig: NextConfig = {
   images: {
@@ -20,6 +20,18 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  async rewrites() {
+    return [
+      {
+        source: "/api/v1/:path*",
+        destination: "http://127.0.0.1:8095/api/v1/:path*",
+      },
+      {
+        source: "/uploads/:path*",
+        destination: "http://127.0.0.1:8095/uploads/:path*",
+      },
+    ];
   },
 };
 

@@ -1,6 +1,10 @@
 import axios, { AxiosError } from "axios";
 
-const configuredApiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL?.trim() || "http://localhost:8095";
+const rawApiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
+const configuredApiBaseUrl =
+  rawApiBaseUrl !== undefined
+    ? rawApiBaseUrl.trim() || (typeof window === "undefined" ? "http://127.0.0.1:8095" : "")
+    : "http://localhost:8095";
 export const API_BASE_URL = configuredApiBaseUrl
   .replace(/\/+$/, "")
   .replace(/\/api\/v1$/i, "");

@@ -1,4 +1,6 @@
-const configuredApiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL?.trim() || "http://localhost:8095";
+const rawApiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
+const configuredApiBaseUrl =
+  rawApiBaseUrl !== undefined ? rawApiBaseUrl.trim() : "http://localhost:8095";
 const API_BASE_URL = configuredApiBaseUrl.replace(/\/+$/, "").replace(/\/api\/v1$/i, "");
 export const FALLBACK_PROJECT_IMAGE = "/images/projects/agrisense.jpg";
 
@@ -8,6 +10,7 @@ export function resolveProjectImageUrl(imageUrl: string | null | undefined) {
   if (!value || value.startsWith("//")) return FALLBACK_PROJECT_IMAGE;
 
   if (value.startsWith("/uploads/")) {
+    if (!API_BASE_URL) return value;
     try {
       return new URL(value, API_BASE_URL).toString();
     } catch {
