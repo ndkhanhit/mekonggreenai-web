@@ -13,10 +13,8 @@ import {
   Lightbulb,
   Microscope,
   Scale,
-  ShieldCheck,
   Sparkles,
   Target,
-  Users,
 } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -55,45 +53,6 @@ const CORE_VALUES = [
     title: "Đồng hành lâu dài",
     description:
       "Chú trọng công tác đào tạo hướng dẫn, bàn giao tài liệu, bảo trì vận hành và khả năng tiếp tục nâng cấp, mở rộng sản phẩm.",
-  },
-];
-
-const COUNCIL_MEMBERS = [
-  {
-    name: "Ông Đoàn Quân Bảo",
-    role: "Chủ tịch Hội đồng thành viên",
-    badge: "Chủ tịch HĐTV",
-    desc: "Tổ chức và định hướng hoạt động của Hội đồng thành viên theo Điều lệ Công ty TNHH Công nghệ Mekong Green AI.",
-  },
-  {
-    name: "Bà Nguyễn Thị Ngọc Bích",
-    role: "Giám đốc & Đại diện theo pháp luật",
-    badge: "Giám đốc",
-    desc: "Trực tiếp điều hành hoạt động kinh doanh hằng ngày và là người đại diện theo pháp luật của công ty.",
-  },
-  {
-    name: "Ông Lê Văn Bằng",
-    role: "Thành viên Hội đồng thành viên",
-    badge: "Thành viên HĐTV",
-    desc: "Tham gia quản trị chiến lược, phát triển công nghệ, giải pháp phần mềm và định hướng chuyển đổi số của công ty.",
-  },
-  {
-    name: "Ông Lê Minh Trung",
-    role: "Thành viên Hội đồng thành viên",
-    badge: "Thành viên HĐTV",
-    desc: "Tham gia Hội đồng thành viên, đóng góp định hướng phát triển sản phẩm, nghiên cứu ứng dụng và hợp tác triển khai.",
-  },
-  {
-    name: "Ông Tôn Thiện Tâm",
-    role: "Thành viên Hội đồng thành viên",
-    badge: "Thành viên HĐTV",
-    desc: "Tham gia Hội đồng thành viên, phối hợp hoạch định nguồn lực, dự án công nghệ và mở rộng hệ sinh thái giải pháp.",
-  },
-  {
-    name: "Bà Dương Thị Minh Thư",
-    role: "Thành viên Hội đồng thành viên",
-    badge: "Thành viên HĐTV",
-    desc: "Tham gia Hội đồng thành viên, giám sát vận hành, quản trị chất lượng dịch vụ và phát triển bền vững của doanh nghiệp.",
   },
 ];
 
@@ -238,48 +197,9 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* VII. Tổ chức và Đội ngũ (Hội đồng thành viên & Ban Giám đốc) */}
+      {/* VII. Các bộ phận chuyên môn */}
       <section className="container mx-auto mt-24 px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-3xl text-center">
-          <span className="eyebrow mb-3">
-            <Users className="size-3.5 text-brand-500" aria-hidden="true" />
-            Mục VII — Tổ chức & Đội ngũ
-          </span>
-          <h2 className="section-title">Cơ cấu quản trị & Hội đồng thành viên</h2>
-          <p className="section-subtitle mx-auto">
-            Theo Điều lệ công ty, cơ cấu quản lý gồm Hội đồng thành viên (06 thành viên góp vốn), Chủ tịch Hội đồng thành viên và Giám đốc.
-          </p>
-        </div>
-
-        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {COUNCIL_MEMBERS.map((member) => (
-            <article
-              key={member.name}
-              className="flex flex-col justify-between rounded-3xl border border-white/60 bg-white/70 p-6 shadow-glass backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center rounded-full bg-brand-100 px-3 py-1 text-xs font-bold text-brand-800">
-                    {member.badge}
-                  </span>
-                  <ShieldCheck className="size-4 text-brand-500" aria-hidden="true" />
-                </div>
-                <h3 className="mt-4 text-lg font-extrabold text-ink-950">
-                  {member.name}
-                </h3>
-                <p className="mt-0.5 text-xs font-semibold text-brand-700">
-                  {member.role}
-                </p>
-                <p className="mt-3 text-xs leading-relaxed text-ink-500">
-                  {member.desc}
-                </p>
-              </div>
-            </article>
-          ))}
-        </div>
-
-        {/* Các bộ phận chuyên môn */}
-        <div className="mt-12 rounded-3xl border border-white/60 bg-white/70 p-6 shadow-glass backdrop-blur-xl sm:p-8">
+        <div className="rounded-3xl border border-white/60 bg-white/70 p-6 shadow-glass backdrop-blur-xl sm:p-8">
           <h3 className="flex items-center gap-2 text-lg font-bold text-ink-950">
             <Layers className="size-5 text-brand-600" aria-hidden="true" />
             Các bộ phận chuyên môn
